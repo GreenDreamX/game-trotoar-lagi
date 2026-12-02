@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trotoar Rush: Misi Pulang Aman</title>
+  <style>
+    /* =========================================
+       1. COMIC DESIGN TOKENS & BASE LAYOUT
+       ========================================= */
+    :root {
+      --ink: #1e1b18;
+      --paper: #fff7e0;
+      --paper-dot: #f2dfb3;
+      --yellow: #ffd23f;
+      --orange: #ff7b29;
+      --red: #ff4d4d;
+      --green: #2ecc71;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --white: #ffffff;
+      --border: 3px solid #1e1b18;
+      --shadow: 4px 4px 0 #1e1b18;
+      --font-comic: 'Trebuchet MS', 'Comic Sans MS', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-comic);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(var(--paper-dot) 2px, transparent 2px),
+        radial-gradient(var(--paper-dot) 2px, var(--paper) 2px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    .game-shell {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================
+       2. TOP COMIC HUD
+       ========================================= */
+    .hud-bar {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hud-bar {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 8px 10px;
+      }
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hearts-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #fee2e2;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 1.15rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .stat-pill {
+      background: #fef9c3;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      box-shadow: 2px 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    .stat-pill.photo {
+      background: #e0f2fe;
+    }
+
+    .hud-center {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      gap: 8px;
+    }
+
+    .zone-badge {
+      background: var(--orange);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: #e5e7eb;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.12s linear;
+    }
+
+    .bar-fill.dist {
+      background: linear-gradient(90deg, #38bdf8, #2ecc71);
+    }
+
+    .bar-fill.viral {
+      background: linear-gradient(90deg, #fb923c, #ffd23f);
+    }
+
+    .bar-fill.viral.active {
+      background: linear-gradient(90deg, #facc15, #f97316, #facc15);
+      animation: pulseGlow 0.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.3); }
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-comic {
+      font-family: var(--font-comic);
+      font-weight: 900;
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--yellow);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-comic:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-comic:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-mute {
+      background: #f3f4f6;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* =========================================
+       3. CANVAS STAGE & OVERLAYS
+       ========================================= */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #fde68a;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .stage-wrap.viral-border {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px var(--ink), 0 0 24px #facc15;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Overlays (Title & Newspaper End Screen) */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 27, 24, 0.72);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      z-index: 20;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .comic-modal {
+      background: var(--paper);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 7px 7px 0 var(--ink);
+      max-width: 680px;
+      width: 100%;
+      max-height: 94%;
+      overflow-y: auto;
+      padding: 18px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      align-self: center;
+      background: var(--red);
+      color: var(--white);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      transform: rotate(-1.5deg);
+    }
+
+    .cover-title {
+      font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 var(--yellow);
+    }
+
+    .cover-sub {
+      font-size: 0.92rem;
+      color: #44403c;
+      font-weight: 700;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      text-align: left;
+    }
+
+    @media (max-width: 560px) {
+      .legend-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .legend-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .legend-card strong {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 2px;
+    }
+
+    .btn-big-start {
+      align-self: center;
+      background: var(--yellow);
+      font-size: 1.15rem;
+      padding: 12px 30px;
+      border-radius: 14px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    /* Newspaper End Screen ("KORAN KOTA") */
+    .newspaper-modal {
+      background: #fdf6e3;
+      border: 4px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 8px 8px 0 var(--ink);
+      max-width: 650px;
+      width: 100%;
+      max-height: 94%;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .news-masthead {
+      border-top: 4px solid var(--ink);
+      border-bottom: 4px double var(--ink);
+      padding: 6px 0;
+      text-align: center;
+    }
+
+    .news-masthead h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.4rem, 3.8vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 2px;
+      color: #57534e;
+    }
+
+    .news-headline {
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .news-headline.gameover {
+      background: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .news-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 540px) {
+      .news-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .news-stat {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .news-stat span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #57534e;
+    }
+
+    .news-stat strong {
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .news-edu {
+      background: #e0f2fe;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       4. TOUCH & DESKTOP CONTROLS BAR
+       ========================================= */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-comic);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 14px 12px;
+      border: 3.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .ctrl-move {
+      background: #bae6fd;
+    }
+
+    .ctrl-snap {
+      background: var(--yellow);
+      font-size: 1.1rem;
+    }
+
+    .ctrl-snap.cooldown {
+      background: #e5e7eb;
+      color: #6b7280;
+    }
+
+    .key-hint {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
+    @media (max-width: 600px) {
+      .key-hint {
+        display: none;
+      }
+      .ctrl-btn {
+        padding: 13px 8px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-shell">
+    <!-- TOP COMIC HUD -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <div class="hearts-box" id="hud-hearts" title="Nyawa Keselamatan">❤️❤️❤️</div>
+        <div class="stat-pill">⭐ <span id="hud-score">0</span></div>
+        <div class="stat-pill photo">📸 <span id="hud-photos">0</span></div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-row">
+          <span>🏠 Pulang: <strong id="hud-dist">0m</strong> / 1000m</span>
+          <span class="zone-badge" id="hud-zone">Zona 1: Depan Sekolah</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill dist" id="bar-dist"></div>
+        </div>
+        <div class="progress-row">
+          <span>📣 Suara Warga Viral!</span>
+          <strong id="hud-viral-pct">0%</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill viral" id="bar-viral"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button class="btn-comic btn-mute" id="btn-mute">🔊 Suara</button>
+      </div>
+    </header>
+
+    <!-- 16:9 CARTOON GAME CANVAS -->
+    <main class="stage-wrap" id="stage-wrap">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+
+      <!-- TITLE OVERLAY -->
+      <div class="overlay" id="overlay-title">
+        <div class="comic-modal">
+          <span class="cover-badge">EDISI KOMIK AKSI • HAK PEJALAN KAKI</span>
+          <h1 class="cover-title">TROTOAR RUSH:<br>Misi Pulang Aman!</h1>
+          <p class="cover-sub">
+            Bantu <strong>Sari</strong> pulang sekolah sejauh <strong>1000 meter</strong> menyusuri 3 jalur trotoar kota yang penuh pelanggar!
+          </p>
+          <div class="legend-grid">
+            <div class="legend-card">
+              <strong>🏍️ Pemotor Trotoar ("TIN!")</strong>
+              Tekan <b>JEPRET 📸</b> saat motor di depanmu! Pemotor kabur ke jalan raya (+150 skor &amp; +25% Suara Warga).
+            </div>
+            <div class="legend-card">
+              <strong>🅿️ Parkir di Guiding Block</strong>
+              Jepret dari dekat (+100 skor &amp; +20% Suara Warga), lalu pindah jalur agar tidak tersandung!
+            </div>
+            <div class="legend-card">
+              <strong>🛒 Gerobak PKL &amp; Meja</strong>
+              Hindari dengan pindah ke jalur kosong menggunakan <b>Atas/Bawah</b> atau <b>W/S</b>.
+            </div>
+            <div class="legend-card">
+              <strong>🦯 Bantu Warga Rentan</strong>
+              Dekati Bapak Tunanetra / Anak SD untuk menuntun otomatis (+200 skor &amp; +1 ❤️ jika berkurang).
+            </div>
+          </div>
+          <button class="btn-comic btn-big-start" id="btn-start">▶ MULAI MISI!</button>
+        </div>
+      </div>
+
+      <!-- NEWSPAPER END OVERLAY ("KORAN KOTA") -->
+      <div class="overlay hidden" id="overlay-end">
+        <div class="newspaper-modal">
+          <div class="news-masthead">
+            <h2>📰 KORAN KOTA SORE</h2>
+            <div class="news-meta">
+              <span>EDISI KHUSUS PEJALAN KAKI</span>
+              <span id="news-status-tag">LAPORAN UTAMA</span>
+            </div>
+          </div>
+          <div class="news-headline" id="news-headline">SISWI SMA BERHASIL PULANG AMAN!</div>
+          <div class="news-stats-grid">
+            <div class="news-stat"><span>Jarak Tempuh</span><strong id="end-dist">1000m</strong></div>
+            <div class="news-stat"><span>Pelanggar Difoto</span><strong id="end-photos">0</strong></div>
+            <div class="news-stat"><span>Warga Dibantu</span><strong id="end-helped">0</strong></div>
+            <div class="news-stat"><span>Skor Akhir</span><strong id="end-score">0</strong></div>
+          </div>
+          <div class="news-edu" id="news-edu">
+            <strong>💡 Tahukah Kamu?</strong> Trotoar dan ubin kuning (<em>guiding block</em>) adalah hak mutlak pejalan kaki dan penyandang disabilitas. Mari bersama menjaga ruang publik agar aman bagi semua!
+          </div>
+          <button class="btn-comic btn-big-start" id="btn-replay">🔄 MAIN LAGI!</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TOUCH / DESKTOP CONTROLS -->
+    <section class="controls-bar">
+      <button class="ctrl-btn ctrl-move" id="btn-up">⬆️ ATAS <span class="key-hint">W / ↑</span></button>
+      <button class="ctrl-btn ctrl-move" id="btn-down">⬇️ BAWAH <span class="key-hint">S / ↓</span></button>
+      <button class="ctrl-btn ctrl-snap" id="btn-snap">📸 JEPRET BUKTI! <span class="key-hint">SPASI</span></button>
+    </section>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. WEB AUDIO API — CARTOON SOUND EFFECTS
+       ===================================================================== */
+    const SFX = {
+      ctx: null,
+      muted: false,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggle() {
+        this.muted = !this.muted;
+        document.getElementById('btn-mute').textContent = this.muted ? '🔇 Bisu' : '🔊 Suara';
+        if (!this.muted) {
+          this.init();
+          this.playMove();
+        }
+      },
+
+      playMove() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(320, t);
+        o.frequency.exponentialRampToValueAtTime(560, t + 0.06);
+        g.gain.setValueAtTime(0.09, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.075);
+      },
+
+      playCamera() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(1400, t);
+        o.frequency.exponentialRampToValueAtTime(220, t + 0.055);
+        g.gain.setValueAtTime(0.11, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.07);
+      },
+
+      playHorn() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const beep = (off, dur) => {
+          const t = this.ctx.currentTime + off;
+          const o1 = this.ctx.createOscillator();
+          const o2 = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o1.type = 'sawtooth'; o2.type = 'square';
+          o1.frequency.setValueAtTime(440, t);
+          o2.frequency.setValueAtTime(554, t);
+          g.gain.setValueAtTime(0.055, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o1.connect(g); o2.connect(g); g.connect(this.ctx.destination);
+          o1.start(t); o2.start(t); o1.stop(t + dur); o2.stop(t + dur);
+        };
+        beep(0, 0.12);
+        beep(0.16, 0.16);
+      },
+
+      playWhistle() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(2100, t);
+        o.frequency.linearRampToValueAtTime(2550, t + 0.15);
+        o.frequency.linearRampToValueAtTime(2200, t + 0.35);
+        o.frequency.linearRampToValueAtTime(2600, t + 0.55);
+        g.gain.setValueAtTime(0.12, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.62);
+      },
+
+      playHelp() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          const t = this.ctx.currentTime + i * 0.07;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.1, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.19);
+        });
+      },
+
+      playHit() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(180, t);
+        o.frequency.exponentialRampToValueAtTime(55, t + 0.24);
+        g.gain.setValueAtTime(0.16, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.27);
+      },
+
+      playWin() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const t = this.ctx.currentTime + i * 0.11;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.12, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.34);
+        });
+      },
+
+      playGameOver() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        [392, 349.23, 311.13, 261.63].forEach((f, i) => {
+          const t = this.ctx.currentTime + i * 0.14;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.08, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.3);
+        });
+      }
+    };
+
+    /* =====================================================================
+       2. GAME CONSTANTS & STATE
+       ===================================================================== */
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = 960;
+    const H = 540;
+    const INK = '#1e1b18';
+
+    // 3 sidewalk lanes (0 = top/ruko side, 1 = middle yellow guiding block, 2 = bottom/curb side)
+    const LANE_Y = [220, 295, 370];
+    const GOAL_DISTANCE = 1000;
+
+    const state = {
+      running: false,
+      distance: 0,
+      speed: 255, // pixels per second
+      score: 0,
+      hp: 3,
+      photos: 0,
+      helped: 0,
+      viral: 0, // 0..100
+      viralTimer: 0, // seconds remaining when active
+      scrollX: 0,
+      bgScrollX: 0,
+      spawnTimer: 1.0,
+      roadCarTimer: 0.8,
+      shakeTimer: 0,
+      flashAlpha: 0,
+      snapCooldown: 0,
+      snapConeTimer: 0,
+      player: {
+        x: 155,
+        lane: 1,
+        y: LANE_Y[1],
+        invuln: 0,
+        walkPhase: 0
+      },
+      entities: [],
+      roadCars: [],
+      popups: []
+    };
+
+    /* =====================================================================
+       3. HELPER DRAWING UTILITIES (CARTOON / COMIC STYLE)
+       ===================================================================== */
+    function roundRect(x, y, w, h, r, fill, stroke = INK, lw = 3) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke && lw > 0) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+      }
+    }
+
+    function addPopup(x, y, text, bg = '#ffd23f', color = INK) {
+      state.popups.push({
+        x, y, text, bg, color,
+        life: 1.05,
+        maxLife: 1.05
+      });
+    }
+
+    /* =====================================================================
+       4. ENTITY SPAWNERS
+       ===================================================================== */
+    function spawnObstacle() {
+      const zone = state.distance < 333 ? 1 : (state.distance < 666 ? 2 : 3);
+      const roll = Math.random();
+
+      // 1. Vulnerable Pedestrian (Bapak Tunanetra / Anak SD) — ~20%
+      if (roll < 0.20) {
+        const isBlind = Math.random() < 0.55;
+        const lane = isBlind ? 1 : (Math.random() < 0.5 ? 0 : 2);
+        state.entities.push({
+          type: 'pedestrian',
+          variant: isBlind ? 'blind' : 'kid',
+          lane,
+          x: W + 60,
+          y: LANE_Y[lane],
+          w: 44,
+          h: 58,
+          speedMult: 0.72,
+          helped: false
+        });
+        return;
+      }
+
+      // 2. Parked Motorbike on Guiding Block (middle lane) — ~22%
+      if (roll < 0.42) {
+        state.entities.push({
+          type: 'parked',
+          lane: 1,
+          x: W + 70,
+          y: LANE_Y[1],
+          w: 76,
+          h: 44,
+          speedMult: 1.0,
+          photographed: false,
+          hit: false
+        });
+        return;
+      }
+
+      // 3. PKL Cart (1 lane, or 2 lanes in Zone 2/3 with guaranteed safe gap) — ~28%
+      if (roll < 0.70) {
+        const twoLanes = zone >= 2 && Math.random() < 0.42;
+        if (twoLanes) {
+          const openLane = Math.floor(Math.random() * 3);
+          for (let l = 0; l < 3; l++) {
+            if (l !== openLane) {
+              state.entities.push({
+                type: 'cart',
+                lane: l,
+                x: W + 80,
+                y: LANE_Y[l],
+                w: 84,
+                h: 50,
+                speedMult: 1.0,
+                hit: false
+              });
+            }
+          }
+        } else {
+          const lane = Math.floor(Math.random() * 3);
+          state.entities.push({
+            type: 'cart',
+            lane,
+            x: W + 80,
+            y: LANE_Y[lane],
+            w: 84,
+            h: 50,
+            speedMult: 1.0,
+            hit: false
+          });
+        }
+        return;
+      }
+
+      // 4. Sidewalk Motorbike Rider (with warning sign before zooming) — ~30%
+      if (state.viralTimer <= 0) {
+        const lane = Math.floor(Math.random() * 3);
+        SFX.playHorn();
+        state.entities.push({
+          type: 'rider',
+          lane,
+          x: W + 90,
+          y: LANE_Y[lane],
+          w: 86,
+          h: 46,
+          warnTimer: 0.85,
+          speedMult: 1.85 + zone * 0.14,
+          fleeing: false,
+          hit: false
+        });
+      }
+    }
+
+    function spawnRoadCar() {
+      const colors = ['#38bdf8', '#f87171', '#facc15', '#4ade80', '#fb923c'];
+      const isAngkot = Math.random() < 0.45;
+      state.roadCars.push({
+        x: W + 140,
+        y: 455 + Math.random() * 38,
+        w: isAngkot ? 130 : 110,
+        h: 46,
+        color: isAngkot ? '#38bdf8' : colors[Math.floor(Math.random() * colors.length)],
+        isAngkot,
+        speed: 440 + Math.random() * 190
+      });
+    }
+
+    /* =====================================================================
+       5. PLAYER CONTROLS & CAMERA SNAP MECHANIC
+       ===================================================================== */
+    function moveLane(dir) {
+      if (!state.running) return;
+      const next = Math.max(0, Math.min(2, state.player.lane + dir));
+      if (next !== state.player.lane) {
+        state.player.lane = next;
+        SFX.playMove();
+      }
+    }
+
+    function triggerSnap() {
+      if (!state.running || state.snapCooldown > 0) return;
+      state.snapCooldown = 0.45;
+      state.snapConeTimer = 0.22;
+      state.flashAlpha = 0.42;
+      SFX.playCamera();
+
+      const mult = state.viralTimer > 0 ? 2 : 1;
+      let snappedAny = false;
+
+      for (const e of state.entities) {
+        // Check if entity is in front of Sari within camera reach
+        const inFront = e.x > state.player.x + 10 && e.x < state.player.x + 340;
+        const laneNear = Math.abs(e.lane - state.player.lane) <= 1;
+
+        if (e.type === 'rider' && !e.fleeing && e.warnTimer <= 0 && inFront && laneNear) {
+          e.fleeing = true;
+          snappedAny = true;
+          state.photos++;
+          const pts = 150 * mult;
+          state.score += pts;
+          addViral(25);
+          addPopup(e.x, e.y - 45, `CEKREK! +${pts}`, '#38bdf8', '#ffffff');
+        } else if (e.type === 'parked' && !e.photographed && inFront && laneNear) {
+          e.photographed = true;
+          snappedAny = true;
+          state.photos++;
+          const pts = 100 * mult;
+          state.score += pts;
+          addViral(20);
+          addPopup(e.x, e.y - 42, `CEKREK! +${pts}`, '#38bdf8', '#ffffff');
+        }
+      }
+
+      if (!snappedAny) {
+        addPopup(state.player.x + 60, state.player.y - 52, 'CEKREK!', '#ffffff', INK);
+      }
+    }
+
+    function addViral(amount) {
+      if (state.viralTimer > 0) return;
+      state.viral = Math.min(100, state.viral + amount);
+      if (state.viral >= 100) {
+        activateViralMode();
+      }
+    }
+
+    function activateViralMode() {
+      state.viralTimer = 6.0;
+      state.viral = 100;
+      SFX.playWhistle();
+      addPopup(W / 2, 165, 'PRIIIT! PENERTIBAN 2X SKOR!', '#ffd23f', '#991b1b');
+      document.getElementById('stage-wrap').classList.add('viral-border');
+      document.getElementById('bar-viral').classList.add('active');
+
+      // Force all active sidewalk riders to flee to the road immediately
+      for (const e of state.entities) {
+        if (e.type === 'rider' && !e.fleeing) {
+          e.fleeing = true;
+          e.warnTimer = 0;
+        }
+      }
+    }
+
+    function damagePlayer() {
+      if (state.player.invuln > 0) return;
+      state.hp--;
+      state.player.invuln = 1.6;
+      state.shakeTimer = 0.35;
+      SFX.playHit();
+      addPopup(state.player.x + 20, state.player.y - 55, 'ADUH! -1 ❤️', '#ff4d4d', '#ffffff');
+      if (state.hp <= 0) {
+        endGame(false);
+      }
+    }
+
+    /* =====================================================================
+       6. UPDATE LOOP (DELTA TIME)
+       ===================================================================== */
+    function update(dt) {
+      if (!state.running) return;
+
+      // Zone-based speed scaling
+      const zone = state.distance < 333 ? 1 : (state.distance < 666 ? 2 : 3);
+      state.speed = 250 + (zone - 1) * 45 + (state.viralTimer > 0 ? 35 : 0);
+
+      // Advance distance (approx 22 meters/sec -> ~45 seconds to reach 1000m)
+      state.distance = Math.min(GOAL_DISTANCE, state.distance + (state.speed * dt) / 11.5);
+      state.scrollX += state.speed * dt;
+      state.bgScrollX += state.speed * 0.35 * dt;
+
+      if (state.distance >= GOAL_DISTANCE) {
+        endGame(true);
+        return;
+      }
+
+      // Timers
+      if (state.player.invuln > 0) state.player.invuln = Math.max(0, state.player.invuln - dt);
+      if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+      if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 1.8);
+      if (state.snapCooldown > 0) state.snapCooldown = Math.max(0, state.snapCooldown - dt);
+      if (state.snapConeTimer > 0) state.snapConeTimer = Math.max(0, state.snapConeTimer - dt);
+
+      // Viral mode countdown
+      if (state.viralTimer > 0) {
+        state.viralTimer -= dt;
+        state.viral = Math.max(0, (state.viralTimer / 6.0) * 100);
+        if (state.viralTimer <= 0) {
+          state.viralTimer = 0;
+          state.viral = 0;
+          document.getElementById('stage-wrap').classList.remove('viral-border');
+          document.getElementById('bar-viral').classList.remove('active');
+        }
+      }
+
+      // Smooth player lane movement & walking animation
+      const targetY = LANE_Y[state.player.lane];
+      state.player.y += (targetY - state.player.y) * Math.min(1, dt * 16);
+      state.player.walkPhase += dt * 11;
+
+      // Spawners
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) {
+        spawnObstacle();
+        state.spawnTimer = Math.max(0.75, 1.48 - zone * 0.16) + Math.random() * 0.35;
+      }
+
+      state.roadCarTimer -= dt;
+      if (state.roadCarTimer <= 0) {
+        spawnRoadCar();
+        state.roadCarTimer = 0.75 + Math.random() * 0.9;
+      }
+
+      // Update decorative road cars
+      for (let i = state.roadCars.length - 1; i >= 0; i--) {
+        const c = state.roadCars[i];
+        c.x -= c.speed * dt;
+        if (c.x < -180) state.roadCars.splice(i, 1);
+      }
+
+      // Update sidewalk entities & collisions
+      const mult = state.viralTimer > 0 ? 2 : 1;
+      for (let i = state.entities.length - 1; i >= 0; i--) {
+        const e = state.entities[i];
+
+        if (e.type === 'rider' && e.warnTimer > 0) {
+          e.warnTimer -= dt;
+          continue;
+        }
+
+        if (e.type === 'rider' && e.fleeing) {
+          // Swerve down onto asphalt road and zoom away
+          e.x -= state.speed * 1.6 * dt;
+          e.y += 280 * dt;
+        } else {
+          e.x -= state.speed * e.speedMult * dt;
+        }
+
+        // Interaction with Sari
+        const dx = Math.abs(e.x - state.player.x);
+        const dy = Math.abs(e.y - state.player.y);
+
+        if (e.type === 'pedestrian') {
+          if (!e.helped && dx < 58 && Math.abs(e.lane - state.player.lane) <= 1) {
+            e.helped = true;
+            state.helped++;
+            const pts = 200 * mult;
+            state.score += pts;
+            let extra = '';
+            if (state.hp < 3) {
+              state.hp++;
+              extra = ' +1 ❤️';
+            }
+            SFX.playHelp();
+            addPopup(e.x, e.y - 54, `MAKASIH DEK! +${pts}${extra}`, '#86efac', INK);
+          }
+        } else if (!e.hit && !(e.type === 'rider' && e.fleeing)) {
+          if (dx < (e.w * 0.45 + 18) && dy < 30) {
+            e.hit = true;
+            damagePlayer();
+          }
+        }
+
+        if (e.x < -140 || e.y > H + 80) {
+          state.entities.splice(i, 1);
+        }
+      }
+
+      // Update comic popups
+      for (let i = state.popups.length - 1; i >= 0; i--) {
+        const p = state.popups[i];
+        p.life -= dt;
+        p.y -= 36 * dt;
+        if (p.life <= 0) state.popups.splice(i, 1);
+      }
+
+      updateHUD();
+    }
+
+    /* =====================================================================
+       7. CANVAS RENDERER (2D CARTOON / COMIC STYLE)
+       ===================================================================== */
+    function drawBackground() {
+      // 1. Warm Indonesian afternoon sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 175);
+      sky.addColorStop(0, '#fb923c');
+      sky.addColorStop(1, '#fef08a');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, 175);
+
+      // Sun
+      ctx.beginPath();
+      ctx.arc(820, 62, 34, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd23f';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Scrolling Ruko (Shophouses) & Trees
+      const blockW = 240;
+      const offset = -(state.bgScrollX % blockW);
+      const rukoColors = ['#fca5a5', '#93c5fd', '#a7f3d0', '#ddd6fe'];
+      for (let i = -1; i <= Math.ceil(W / blockW) + 1; i++) {
+        const bx = offset + i * blockW;
+        const idx = Math.abs(Math.floor(state.bgScrollX / blockW) + i) % rukoColors.length;
+
+        // Ruko building
+        roundRect(bx + 10, 58, 145, 108, 6, rukoColors[idx]);
+        // Awning stripes
+        roundRect(bx + 6, 106, 153, 18, 4, '#ff7b29');
+        // Windows
+        roundRect(bx + 26, 72, 34, 24, 3, '#e0f2fe', INK, 2.5);
+        roundRect(bx + 104, 72, 34, 24, 3, '#e0f2fe', INK, 2.5);
+        // Door
+        roundRect(bx + 62, 128, 42, 38, 3, '#78350f', INK, 2.5);
+
+        // Cartoon Tree beside ruko
+        roundRect(bx + 186, 122, 16, 44, 4, '#92400e', INK, 2.5);
+        ctx.beginPath();
+        ctx.arc(bx + 194, 106, 28, 0, Math.PI * 2);
+        ctx.fillStyle = '#22c55e';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+      }
+
+      // Gutter (Selokan) strip
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(0, 164, W, 14);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 164); ctx.lineTo(W, 164);
+      ctx.moveTo(0, 178); ctx.lineTo(W, 178);
+      ctx.stroke();
+
+      // 2. 3-Lane Sidewalk (y: 178..416)
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, 178, W, 238);
+
+      // Paving tile lines
+      const tileW = 80;
+      const tileOff = -(state.scrollX % tileW);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      for (let x = tileOff; x < W; x += tileW) {
+        ctx.beginPath();
+        ctx.moveTo(x, 178);
+        ctx.lineTo(x, 416);
+        ctx.stroke();
+      }
+
+      // Lane dividers (subtle)
+      ctx.strokeStyle = '#94a3b8';
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath();
+      ctx.moveTo(0, 258); ctx.lineTo(W, 258);
+      ctx.moveTo(0, 333); ctx.lineTo(W, 333);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Middle Lane Yellow Guiding Block (Textured)
+      ctx.fillStyle = '#ffd23f';
+      ctx.fillRect(0, 276, W, 38);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 276); ctx.lineTo(W, 276);
+      ctx.moveTo(0, 314); ctx.lineTo(W, 314);
+      ctx.stroke();
+
+      // Guiding block tactile ridges
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 2.5;
+      for (let x = tileOff; x < W; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x + 8, 286); ctx.lineTo(x + 32, 286);
+        ctx.moveTo(x + 8, 295); ctx.lineTo(x + 32, 295);
+        ctx.moveTo(x + 8, 304); ctx.lineTo(x + 32, 304);
+        ctx.stroke();
+      }
+
+      // 3. Striped Curb (Kanstin)
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 416, W, 14);
+      const curbOff = -(state.scrollX % 64);
+      ctx.fillStyle = INK;
+      for (let x = curbOff - 64; x < W + 64; x += 64) {
+        ctx.fillRect(x, 416, 32, 14);
+      }
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(0, 416, W, 14);
+
+      // 4. Asphalt Road (Danger Decoration)
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(0, 430, W, H - 430);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([36, 28]);
+      ctx.lineDashOffset = state.scrollX * 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, 488);
+      ctx.lineTo(W, 488);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawRoadCars() {
+      for (const c of state.roadCars) {
+        roundRect(c.x, c.y, c.w, c.h, 10, c.color);
+        roundRect(c.x + 12, c.y + 8, 34, 18, 4, '#e0f2fe', INK, 2);
+        roundRect(c.x + 54, c.y + 8, c.w - 68, 18, 4, '#e0f2fe', INK, 2);
+        // Wheels
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(c.x + 26, c.y + c.h, 11, 0, Math.PI * 2);
+        ctx.arc(c.x + c.w - 26, c.y + c.h, 11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawSari() {
+      const p = state.player;
+      if (p.invuln > 0 && Math.floor(p.invuln * 14) % 2 === 0) return;
+
+      // Camera flash cone when snapping
+      if (state.snapConeTimer > 0) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 245, 157, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(p.x + 22, p.y - 16);
+        ctx.lineTo(p.x + 330, p.y - 85);
+        ctx.lineTo(p.x + 330, p.y + 55);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const legSwing = Math.sin(p.walkPhase) * 7;
+      const bounce = Math.abs(Math.cos(p.walkPhase)) * 3;
+      const x = p.x;
+      const y = p.y - bounce;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(x, p.y + 24, 20, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x - 5, y + 6); ctx.lineTo(x - 5 - legSwing, y + 22);
+      ctx.moveTo(x + 5, y + 6); ctx.lineTo(x + 5 + legSwing, y + 22);
+      ctx.stroke();
+
+      // Backpack (Pink/Magenta)
+      roundRect(x - 24, y - 24, 16, 26, 5, '#ec4899');
+
+      // Grey SMA Skirt
+      ctx.beginPath();
+      ctx.moveTo(x - 13, y - 4);
+      ctx.lineTo(x + 13, y - 4);
+      ctx.lineTo(x + 17, y + 11);
+      ctx.lineTo(x - 17, y + 11);
+      ctx.closePath();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // White SMA Shirt
+      roundRect(x - 13, y - 26, 26, 24, 6, '#ffffff');
+      // Grey Tie
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath();
+      ctx.moveTo(x + 2, y - 24);
+      ctx.lineTo(x + 6, y - 10);
+      ctx.lineTo(x + 2, y - 6);
+      ctx.lineTo(x - 2, y - 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ponytail Hair
+      ctx.beginPath();
+      ctx.arc(x - 16, y - 40, 8, 0, Math.PI * 2);
+      ctx.fillStyle = INK;
+      ctx.fill();
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(x, y - 40, 15, 0, Math.PI * 2);
+      ctx.fillStyle = '#fde68a';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Top Hair Bangs
+      ctx.beginPath();
+      ctx.arc(x, y - 43, 15, Math.PI, Math.PI * 2);
+      ctx.fillStyle = INK;
+      ctx.fill();
+
+      // Expressive Eyes & Smile
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(x + 4, y - 39, 2.3, 0, Math.PI * 2);
+      ctx.arc(x + 10, y - 39, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 6, y - 34, 4, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Camera in hand when snapping
+      if (state.snapConeTimer > 0) {
+        roundRect(x + 14, y - 24, 14, 10, 3, '#38bdf8', INK, 2);
+      }
+    }
+
+    function drawEntity(e) {
+      const x = e.x;
+      const y = e.y;
+
+      if (e.type === 'rider') {
+        // Warning Sign before entering screen
+        if (e.warnTimer > 0) {
+          const pulse = 1 + Math.sin(e.warnTimer * 20) * 0.12;
+          ctx.save();
+          ctx.translate(W - 58, y - 6);
+          ctx.scale(pulse, pulse);
+          roundRect(-42, -22, 84, 44, 10, '#ffd23f', '#ef4444', 3.5);
+          ctx.fillStyle = '#ef4444';
+          ctx.font = '900 18px Trebuchet MS, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('! TIN !', 0, 7);
+          ctx.restore();
+          return;
+        }
+
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(x, y + 22, 36, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Motorbike Body (Red)
+        roundRect(x - 36, y - 10, 72, 24, 8, '#ef4444');
+        // Wheels
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(x - 24, y + 16, 12, 0, Math.PI * 2);
+        ctx.arc(x + 24, y + 16, 12, 0, Math.PI * 2);
+        ctx.fill();
+        // Rider Jacket & Helmet
+        roundRect(x - 10, y - 34, 24, 26, 6, '#1f2937');
+        ctx.beginPath();
+        ctx.arc(x + 2, y - 42, 13, 0, Math.PI * 2);
+        ctx.fillStyle = '#fdba74';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        // Helmet
+        ctx.beginPath();
+        ctx.arc(x + 2, y - 44, 13, Math.PI, Math.PI * 2);
+        ctx.fillStyle = '#ef4444';
+        ctx.fill();
+        ctx.stroke();
+        return;
+      }
+
+      if (e.type === 'cart') {
+        // PKL Gerobak + Blue Tarp
+        roundRect(x - 40, y - 24, 80, 42, 6, '#fb923c');
+        roundRect(x - 32, y - 18, 34, 18, 3, '#fef08a', INK, 2);
+        // Blue Tarp Roof
+        ctx.beginPath();
+        ctx.moveTo(x - 46, y - 24);
+        ctx.lineTo(x + 46, y - 24);
+        ctx.lineTo(x + 38, y - 40);
+        ctx.lineTo(x - 38, y - 40);
+        ctx.closePath();
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        // Wheels
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.arc(x - 24, y + 20, 10, 0, Math.PI * 2);
+        ctx.arc(x + 24, y + 20, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        return;
+      }
+
+      if (e.type === 'parked') {
+        // Parked Motorbike on Guiding Block
+        roundRect(x - 34, y - 12, 68, 24, 8, e.photographed ? '#94a3b8' : '#64748b');
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(x - 22, y + 14, 11, 0, Math.PI * 2);
+        ctx.arc(x + 22, y + 14, 11, 0, Math.PI * 2);
+        ctx.fill();
+        // Little "P" crossed or camera icon if not yet photographed
+        if (!e.photographed) {
+          roundRect(x - 14, y - 36, 28, 20, 6, '#ffd23f', INK, 2);
+          ctx.fillStyle = INK;
+          ctx.font = '900 12px Trebuchet MS, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('📸', x, y - 22);
+        }
+        return;
+      }
+
+      if (e.type === 'pedestrian') {
+        const isBlind = e.variant === 'blind';
+        // Body
+        roundRect(x - 12, y - 22, 24, 30, 6, isBlind ? '#a855f7' : '#ef4444');
+        // Head
+        ctx.beginPath();
+        ctx.arc(x, y - 34, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#fed7aa';
+        ctx.fill();
+        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+
+        if (isBlind) {
+          // Sunglasses
+          ctx.fillStyle = INK;
+          ctx.fillRect(x - 9, y - 37, 16, 5);
+          // White Cane
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(x - 10, y - 4);
+          ctx.lineTo(x - 38, y + 20);
+          ctx.stroke();
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else {
+          // Elementary School White Top
+          roundRect(x - 12, y - 22, 24, 14, 4, '#ffffff', INK, 2.5);
+        }
+      }
+    }
+
+    function drawPopups() {
+      for (const p of state.popups) {
+        const alpha = Math.min(1, p.life / 0.3);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = '900 16px Trebuchet MS, sans-serif';
+        const tw = ctx.measureText(p.text).width;
+        const bw = tw + 22;
+        roundRect(p.x - bw / 2, p.y - 16, bw, 30, 10, p.bg, INK, 2.5);
+        ctx.fillStyle = p.color;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, p.x, p.y + 4);
+        ctx.restore();
+      }
+    }
+
+    function render() {
+      ctx.save();
+      if (state.shakeTimer > 0) {
+        const mag = state.shakeTimer * 16;
+        ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+      }
+
+      drawBackground();
+      drawRoadCars();
+
+      // Depth-sort player and sidewalk entities by Y coordinate
+      const drawList = [...state.entities, { type: 'player', y: state.player.y }];
+      drawList.sort((a, b) => a.y - b.y);
+      for (const item of drawList) {
+        if (item.type === 'player') drawSari();
+        else drawEntity(item);
+      }
+
+      drawPopups();
+
+      // Viral Mode Golden Banner
+      if (state.viralTimer > 0) {
+        roundRect(W / 2 - 190, 12, 380, 34, 12, '#ffd23f', INK, 3);
+        ctx.fillStyle = '#991b1b';
+        ctx.font = '900 16px Trebuchet MS, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`📣 MODE PENERTIBAN! 2X SKOR (${state.viralTimer.toFixed(1)}s)`, W / 2, 34);
+      }
+
+      // Camera Flash Effect
+      if (state.flashAlpha > 0) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${state.flashAlpha})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      ctx.restore();
+    }
+
+    /* =====================================================================
+       8. HUD & LIFECYCLE
+       ===================================================================== */
+    function updateHUD() {
+      document.getElementById('hud-hearts').textContent = '❤️'.repeat(Math.max(0, state.hp)) + '🖤'.repeat(Math.max(0, 3 - state.hp));
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-photos').textContent = state.photos;
+
+      const distInt = Math.floor(state.distance);
+      document.getElementById('hud-dist').textContent = `${distInt}m`;
+      document.getElementById('bar-dist').style.width = `${(state.distance / GOAL_DISTANCE) * 100}%`;
+
+      const zoneEl = document.getElementById('hud-zone');
+      if (state.distance < 333) zoneEl.textContent = 'Zona 1: Depan Sekolah';
+      else if (state.distance < 666) zoneEl.textContent = 'Zona 2: Pasar Sore';
+      else zoneEl.textContent = 'Zona 3: Simpang Macet';
+
+      document.getElementById('hud-viral-pct').textContent = `${Math.round(state.viral)}%`;
+      document.getElementById('bar-viral').style.width = `${state.viral}%`;
+
+      const snapBtn = document.getElementById('btn-snap');
+      snapBtn.classList.toggle('cooldown', state.snapCooldown > 0);
+    }
+
+    function startGame() {
+      SFX.init();
+      SFX.playMove();
+      state.running = true;
+      state.distance = 0;
+      state.score = 0;
+      state.hp = 3;
+      state.photos = 0;
+      state.helped = 0;
+      state.viral = 0;
+      state.viralTimer = 0;
+      state.scrollX = 0;
+      state.bgScrollX = 0;
+      state.spawnTimer = 0.9;
+      state.roadCarTimer = 0.4;
+      state.shakeTimer = 0;
+      state.flashAlpha = 0;
+      state.snapCooldown = 0;
+      state.snapConeTimer = 0;
+      state.player = { x: 155, lane: 1, y: LANE_Y[1], invuln: 0, walkPhase: 0 };
+      state.entities = [];
+      state.roadCars = [];
+      state.popups = [];
+
+      document.getElementById('stage-wrap').classList.remove('viral-border');
+      document.getElementById('bar-viral').classList.remove('active');
+      document.getElementById('overlay-title').classList.add('hidden');
+      document.getElementById('overlay-end').classList.add('hidden');
+      updateHUD();
+    }
+
+    function endGame(won) {
+      state.running = false;
+      updateHUD();
+      if (won) SFX.playWin();
+      else SFX.playGameOver();
+
+      const headlineEl = document.getElementById('news-headline');
+      const statusTag = document.getElementById('news-status-tag');
+      headlineEl.classList.toggle('gameover', !won);
+
+      if (won) {
+        statusTag.textContent = 'MISI BERHASIL!';
+        if (state.photos >= 6) {
+          headlineEl.textContent = 'VIRAL! SISWI SMA DOKUMENTASIKAN PELANGGAR, TROTOAR KOTA DITERTIBKAN!';
+        } else if (state.helped >= 3) {
+          headlineEl.textContent = 'AKSI TERPUJI! SARI BANTU PEJALAN KAKI RENTAN PULANG DENGAN AMAN!';
+        } else {
+          headlineEl.textContent = 'MISI PULANG AMAN SUKSES! SARI TEMBUS 1000 METER TROTOAR KOTA!';
+        }
+      } else {
+        statusTag.textContent = 'BERITA DARURAT';
+        headlineEl.textContent = 'TROTOAR PENUH PELANGGAR, PERJALANAN PULANG SISWI SMA TERHENTI!';
+      }
+
+      document.getElementById('end-dist').textContent = `${Math.floor(state.distance)}m`;
+      document.getElementById('end-photos').textContent = state.photos;
+      document.getElementById('end-helped').textContent = state.helped;
+      document.getElementById('end-score').textContent = state.score;
+      document.getElementById('overlay-end').classList.remove('hidden');
+    }
+
+    /* =====================================================================
+       9. MAIN RAF LOOP & INPUT BINDINGS
+       ===================================================================== */
+    let lastTime = 0;
+    function gameLoop(ts) {
+      const dt = Math.min(0.05, (ts - lastTime) / 1000 || 0.016);
+      lastTime = ts;
+      update(dt);
+      render();
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        e.preventDefault();
+        moveLane(-1);
+      } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        moveLane(1);
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        triggerSnap();
+      }
+    });
+
+    document.getElementById('btn-up').addEventListener('click', () => moveLane(-1));
+    document.getElementById('btn-down').addEventListener('click', () => moveLane(1));
+    document.getElementById('btn-snap').addEventListener('click', () => triggerSnap());
+    document.getElementById('btn-start').addEventListener('click', startGame);
+    document.getElementById('btn-replay').addEventListener('click', startGame);
+    document.getElementById('btn-mute').addEventListener('click', () => SFX.toggle());
+
+    window.onload = () => {
+      updateHUD();
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
