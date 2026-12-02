@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Trotoar Rush: Misi Pulang Aman</title>
+  <title>Trotoar Rush: Endless Edition</title>
   <style>
     /* =========================================
        1. COMIC DESIGN TOKENS & BASE LAYOUT
@@ -72,7 +72,7 @@
       align-items: center;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .hud-bar {
         grid-template-columns: 1fr;
         gap: 8px;
@@ -83,19 +83,19 @@
     .hud-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .hearts-box {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: #fee2e2;
       border: 2.5px solid var(--ink);
       border-radius: 12px;
       padding: 4px 10px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       box-shadow: 2px 2px 0 var(--ink);
     }
 
@@ -104,14 +104,30 @@
       border: 2.5px solid var(--ink);
       border-radius: 12px;
       padding: 4px 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 900;
       box-shadow: 2px 2px 0 var(--ink);
       white-space: nowrap;
     }
 
-    .stat-pill.photo {
+    .stat-pill.speed {
+      background: #dcfce7;
+    }
+
+    .stat-pill.time {
       background: #e0f2fe;
+    }
+
+    .stat-pill.time.night {
+      background: #1e293b;
+      color: #fde047;
+    }
+
+    .stat-pill.player-pill {
+      background: #ddd6fe;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hud-center {
@@ -129,24 +145,24 @@
       gap: 8px;
     }
 
-    .zone-badge {
+    .stage-badge {
       background: var(--orange);
       color: var(--white);
       border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 1px 9px;
-      font-size: 0.72rem;
+      padding: 1px 10px;
+      font-size: 0.73rem;
       text-transform: uppercase;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
     }
 
     .bar-track {
       width: 100%;
-      height: 14px;
+      height: 13px;
       background: #e5e7eb;
       border: 2.5px solid var(--ink);
       border-radius: 999px;
       overflow: hidden;
-      position: relative;
     }
 
     .bar-fill {
@@ -155,29 +171,25 @@
       transition: width 0.12s linear;
     }
 
-    .bar-fill.dist {
-      background: linear-gradient(90deg, #38bdf8, #2ecc71);
-    }
-
     .bar-fill.viral {
       background: linear-gradient(90deg, #fb923c, #ffd23f);
     }
 
     .bar-fill.viral.active {
       background: linear-gradient(90deg, #facc15, #f97316, #facc15);
-      animation: pulseGlow 0.5s infinite alternate;
+      animation: pulseGlow 0.45s infinite alternate;
     }
 
     @keyframes pulseGlow {
       from { filter: brightness(1); }
-      to { filter: brightness(1.3); }
+      to { filter: brightness(1.35); }
     }
 
     .hud-right {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-comic {
@@ -189,8 +201,8 @@
       cursor: pointer;
       color: var(--ink);
       background: var(--yellow);
-      padding: 8px 14px;
-      font-size: 0.9rem;
+      padding: 7px 12px;
+      font-size: 0.85rem;
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
@@ -204,10 +216,9 @@
       box-shadow: 1px 1px 0 var(--ink);
     }
 
-    .btn-mute {
+    .btn-icon {
       background: #f3f4f6;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      padding: 6px 10px;
     }
 
     /* =========================================
@@ -217,11 +228,12 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #fde68a;
+      background: #38bdf8;
       border: 4px solid var(--ink);
       border-radius: 18px;
       box-shadow: 6px 6px 0 var(--ink);
       overflow: hidden;
+      touch-action: none;
     }
 
     .stage-wrap.viral-border {
@@ -235,11 +247,10 @@
       display: block;
     }
 
-    /* Overlays (Title & Newspaper End Screen) */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(30, 27, 24, 0.72);
+      background: rgba(30, 27, 24, 0.74);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -256,15 +267,15 @@
       border: 4px solid var(--ink);
       border-radius: 20px;
       box-shadow: 7px 7px 0 var(--ink);
-      max-width: 680px;
+      max-width: 700px;
       width: 100%;
       max-height: 94%;
       overflow-y: auto;
-      padding: 18px 22px;
+      padding: 16px 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .cover-badge {
@@ -276,14 +287,14 @@
       box-shadow: 3px 3px 0 var(--ink);
       padding: 3px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       transform: rotate(-1.5deg);
     }
 
     .cover-title {
-      font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
       font-weight: 900;
       line-height: 1.08;
       color: var(--ink);
@@ -291,7 +302,7 @@
     }
 
     .cover-sub {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #44403c;
       font-weight: 700;
     }
@@ -313,35 +324,177 @@
       background: var(--white);
       border: 2.5px solid var(--ink);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       box-shadow: 2px 2px 0 var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       line-height: 1.35;
     }
 
     .legend-card strong {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       margin-bottom: 2px;
     }
 
     .btn-big-start {
       align-self: center;
       background: var(--yellow);
-      font-size: 1.15rem;
-      padding: 12px 30px;
+      font-size: 1.1rem;
+      padding: 11px 28px;
       border-radius: 14px;
       border: 3.5px solid var(--ink);
       box-shadow: 5px 5px 0 var(--ink);
     }
 
-    /* Newspaper End Screen ("KORAN KOTA") */
-    .newspaper-modal {
-      background: #fdf6e3;
-      border: 4px solid var(--ink);
+    /* Username Input & Start Actions */
+    .username-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .username-input {
+      width: 100%;
+      max-width: 320px;
+      padding: 10px 14px;
+      font-family: var(--font-comic);
+      font-size: 1rem;
+      font-weight: 900;
+      text-align: center;
+      color: var(--ink);
+      background: var(--white);
+      border: 3px solid var(--ink);
       border-radius: 14px;
-      box-shadow: 8px 8px 0 var(--ink);
-      max-width: 650px;
+      box-shadow: 3px 3px 0 var(--ink);
+      outline: none;
+      user-select: text;
+    }
+
+    .username-input:focus {
+      background: #fefce8;
+      box-shadow: 4px 4px 0 var(--orange);
+    }
+
+    .username-input.shake {
+      border-color: var(--red);
+      animation: shakeInput 0.36s ease-in-out;
+    }
+
+    @keyframes shakeInput {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+
+    .username-error {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--red);
+      min-height: 18px;
+    }
+
+    .start-actions, .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-lb-open {
+      background: #e0f2fe;
+      font-size: 1rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .btn-danger {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Leaderboard Comic Table */
+    .lb-section {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .lb-table-wrap {
+      max-height: 175px;
+      overflow-y: auto;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+
+    .lb-table th {
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 6px 8px;
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+    }
+
+    .lb-table td {
+      padding: 6px 8px;
+      border-bottom: 1.5px solid #e5e7eb;
+      font-weight: 700;
+    }
+
+    .lb-table tr.lb-row-new {
+      background: #fef08a;
+      font-weight: 900;
+    }
+
+    .lb-badge-new {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      font-size: 0.65rem;
+      font-weight: 900;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--white);
+      border: 1.5px solid var(--ink);
+    }
+
+    .lb-empty {
+      text-align: center;
+      padding: 14px;
+      color: #6b7280;
+      font-weight: 700;
+    }
+
+    /* Short Survey Modal (After Game Over) */
+    .survey-modal {
+      background: var(--paper);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 7px 7px 0 var(--ink);
+      max-width: 680px;
       width: 100%;
       max-height: 94%;
       overflow-y: auto;
@@ -352,16 +505,123 @@
       text-align: left;
     }
 
+    .survey-modal.shake {
+      animation: shakeInput 0.36s ease-in-out;
+    }
+
+    .survey-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .survey-title {
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--ink);
+      text-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    .survey-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #57534e;
+    }
+
+    .survey-q-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .survey-q-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .survey-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 540px) {
+      .survey-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .survey-opt-btn {
+      font-family: var(--font-comic);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 10px;
+      background: #f8fafc;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+      line-height: 1.3;
+    }
+
+    .survey-opt-btn:hover {
+      background: #e0f2fe;
+      transform: translate(-1px, -1px);
+    }
+
+    .survey-opt-btn.selected {
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1px, -1px);
+    }
+
+    .survey-error {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--red);
+      min-height: 18px;
+    }
+
+    /* Newspaper End Screen ("KORAN KOTA") */
+    .newspaper-modal {
+      background: #fdf6e3;
+      border: 4px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 8px 8px 0 var(--ink);
+      max-width: 680px;
+      width: 100%;
+      max-height: 94%;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
     .news-masthead {
       border-top: 4px solid var(--ink);
       border-bottom: 4px double var(--ink);
-      padding: 6px 0;
+      padding: 5px 0;
       text-align: center;
     }
 
     .news-masthead h2 {
       font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.4rem, 3.8vw, 2rem);
+      font-size: clamp(1.35rem, 3.6vw, 1.9rem);
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -378,9 +638,9 @@
     }
 
     .news-headline {
-      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      font-size: clamp(1.05rem, 2.8vw, 1.45rem);
       font-weight: 900;
-      line-height: 1.15;
+      line-height: 1.18;
       text-align: center;
       background: var(--yellow);
       border: 2.5px solid var(--ink);
@@ -389,18 +649,13 @@
       box-shadow: 3px 3px 0 var(--ink);
     }
 
-    .news-headline.gameover {
-      background: #fecaca;
-      color: #7f1d1d;
-    }
-
     .news-stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .news-stats-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -410,20 +665,24 @@
       background: var(--white);
       border: 2.5px solid var(--ink);
       border-radius: 10px;
-      padding: 8px 6px;
+      padding: 7px 6px;
       text-align: center;
       box-shadow: 2px 2px 0 var(--ink);
     }
 
+    .news-stat.highlight {
+      background: #fef08a;
+    }
+
     .news-stat span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: #57534e;
     }
 
     .news-stat strong {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 900;
     }
 
@@ -431,9 +690,25 @@
       background: #e0f2fe;
       border: 2.5px solid var(--ink);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      line-height: 1.45;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+    }
+
+    .sync-status-bar {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #f3f4f6;
+      color: #44403c;
+    }
+
+    .sync-status-bar.synced {
+      background: #dcfce7;
+      color: #166534;
     }
 
     /* =========================================
@@ -449,7 +724,7 @@
       font-family: var(--font-comic);
       font-weight: 900;
       font-size: 1rem;
-      padding: 14px 12px;
+      padding: 13px 10px;
       border: 3.5px solid var(--ink);
       border-radius: 16px;
       box-shadow: 4px 4px 0 var(--ink);
@@ -473,7 +748,7 @@
 
     .ctrl-snap {
       background: var(--yellow);
-      font-size: 1.1rem;
+      font-size: 1.06rem;
     }
 
     .ctrl-snap.cooldown {
@@ -482,8 +757,8 @@
     }
 
     .key-hint {
-      font-size: 0.72rem;
-      background: rgba(255, 255, 255, 0.75);
+      font-size: 0.7rem;
+      background: rgba(255, 255, 255, 0.78);
       border: 1.5px solid var(--ink);
       border-radius: 6px;
       padding: 1px 6px;
@@ -494,8 +769,8 @@
         display: none;
       }
       .ctrl-btn {
-        padding: 13px 8px;
-        font-size: 0.95rem;
+        padding: 12px 6px;
+        font-size: 0.92rem;
       }
     }
   </style>
@@ -505,18 +780,17 @@
     <!-- TOP COMIC HUD -->
     <header class="hud-bar">
       <div class="hud-left">
+        <div class="stat-pill player-pill" id="hud-player" title="Pemain Aktif">👤 Budi</div>
         <div class="hearts-box" id="hud-hearts" title="Nyawa Keselamatan">❤️❤️❤️</div>
         <div class="stat-pill">⭐ <span id="hud-score">0</span></div>
-        <div class="stat-pill photo">📸 <span id="hud-photos">0</span></div>
+        <div class="stat-pill speed">⚡ <span id="hud-speed">1.0x</span></div>
+        <div class="stat-pill time" id="hud-time">☀️ Siang</div>
       </div>
 
       <div class="hud-center">
         <div class="progress-row">
-          <span>🏠 Pulang: <strong id="hud-dist">0m</strong> / 1000m</span>
-          <span class="zone-badge" id="hud-zone">Zona 1: Depan Sekolah</span>
-        </div>
-        <div class="bar-track">
-          <div class="bar-fill dist" id="bar-dist"></div>
+          <span class="stage-badge" id="hud-stage">Stage 1: Depan Sekolah</span>
+          <span>🏆 HI: <strong id="hud-hi">0</strong></span>
         </div>
         <div class="progress-row">
           <span>📣 Suara Warga Viral!</span>
@@ -528,7 +802,8 @@
       </div>
 
       <div class="hud-right">
-        <button class="btn-comic btn-mute" id="btn-mute">🔊 Suara</button>
+        <button class="btn-comic btn-icon" id="btn-pause" title="Pause (P)">⏸️</button>
+        <button class="btn-comic btn-icon" id="btn-mute" title="Toggle Suara">🔊</button>
       </div>
     </header>
 
@@ -539,30 +814,123 @@
       <!-- TITLE OVERLAY -->
       <div class="overlay" id="overlay-title">
         <div class="comic-modal">
-          <span class="cover-badge">EDISI KOMIK AKSI • HAK PEJALAN KAKI</span>
-          <h1 class="cover-title">TROTOAR RUSH:<br>Misi Pulang Aman!</h1>
+          <span class="cover-badge">ENDLESS EDITION • MULTIPLE STAGE &amp; SIANG/MALAM</span>
+          <h1 class="cover-title">TROTOAR RUSH:<br>Endless Edition!</h1>
           <p class="cover-sub">
-            Bantu <strong>Sari</strong> pulang sekolah sejauh <strong>1000 meter</strong> menyusuri 3 jalur trotoar kota yang penuh pelanggar!
+            Bantu <strong>Budi</strong> (SMA) bertahan sejauh mungkin di trotoar kota! Naik <strong>Stage tiap 500 poin</strong> &amp; ganti <strong>Siang/Malam tiap 1000 poin</strong>!
           </p>
           <div class="legend-grid">
             <div class="legend-card">
-              <strong>🏍️ Pemotor Trotoar ("TIN!")</strong>
-              Tekan <b>JEPRET 📸</b> saat motor di depanmu! Pemotor kabur ke jalan raya (+150 skor &amp; +25% Suara Warga).
+              <strong>⚠️ Rintangan Infrastruktur</strong>
+              Hindari <b>Lubang</b>, <b>Trotoar Rusak</b>, <b>Guiding Block Patah</b>, <b>Kabel Listrik</b>, &amp; <b>Galian Proyek</b>!
             </div>
             <div class="legend-card">
-              <strong>🅿️ Parkir di Guiding Block</strong>
-              Jepret dari dekat (+100 skor &amp; +20% Suara Warga), lalu pindah jalur agar tidak tersandung!
+              <strong>🏍️ Pelanggar Trotoar</strong>
+              Tekan <b>JEPRET 📸 (Spasi)</b> untuk mengusir <b>Pemotor ("TIN!")</b> &amp; memotret <b>Parkir Liar</b> (+poin &amp; Suara Warga)!
             </div>
             <div class="legend-card">
-              <strong>🛒 Gerobak PKL &amp; Meja</strong>
-              Hindari dengan pindah ke jalur kosong menggunakan <b>Atas/Bawah</b> atau <b>W/S</b>.
+              <strong>🦯 Bantu Warga &amp; Mode Viral</strong>
+              Dekati <b>Bapak Tunanetra / Anak SD</b> (+skor &amp; +1 ❤️). Penuhi <b>100% Suara Warga</b> untuk <b>2x Skor + Perisai</b>!
             </div>
             <div class="legend-card">
-              <strong>🦯 Bantu Warga Rentan</strong>
-              Dekati Bapak Tunanetra / Anak SD untuk menuntun otomatis (+200 skor &amp; +1 ❤️ jika berkurang).
+              <strong>🎮 Kontrol Mudah</strong>
+              Keyboard: <b>W/S</b> atau <b>↑/↓</b> pindah jalur, <b>Spasi</b> jepret, <b>P/Esc</b> pause. HP: tombol bawah atau <b>swipe</b> di layar!
             </div>
           </div>
-          <button class="btn-comic btn-big-start" id="btn-start">▶ MULAI MISI!</button>
+
+          <div class="username-box">
+            <input type="text" id="input-username" class="username-input" maxlength="16" placeholder="Masukkan Username Kamu" autocomplete="off" />
+            <div class="username-error" id="username-error"></div>
+          </div>
+
+          <div class="start-actions">
+            <button class="btn-comic btn-big-start" id="btn-start">▶ MULAI MAIN!</button>
+            <button class="btn-comic btn-lb-open" id="btn-open-lb">🏆 LEADERBOARD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD MODAL (START SCREEN) -->
+      <div class="overlay hidden" id="overlay-leaderboard">
+        <div class="comic-modal" style="max-width: 620px;">
+          <span class="cover-badge" style="background: var(--orange);">PAPAN PERINGKAT LOKAL</span>
+          <h2 class="cover-title" style="font-size: 1.7rem;">🏆 TOP 10 PELAPOR TROTOAR</h2>
+          <div class="lb-section">
+            <div class="lb-table-wrap" style="max-height: 260px;">
+              <table class="lb-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Skor</th>
+                    <th>Stage</th>
+                    <th>📸 / 🦯</th>
+                    <th>Waktu</th>
+                  </tr>
+                </thead>
+                <tbody id="modal-lb-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="start-actions">
+            <button class="btn-comic btn-big-start" id="btn-close-lb" style="font-size: 0.95rem; padding: 9px 22px;">🏠 KEMBALI KE MAIN MENU</button>
+            <button class="btn-comic btn-danger" id="btn-reset-lb">🗑️ Reset Data</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAUSE OVERLAY -->
+      <div class="overlay hidden" id="overlay-pause">
+        <div class="comic-modal" style="max-width: 380px;">
+          <h2 class="cover-title" style="font-size: 1.8rem;">⏸️ JEDA SEBENTAR</h2>
+          <p class="cover-sub">Budi sedang menarik napas di pinggir trotoar.</p>
+          <button class="btn-comic btn-big-start" id="btn-resume">▶ LANJUTKAN</button>
+        </div>
+      </div>
+
+      <!-- SHORT SURVEY OVERLAY (APPEARS AFTER GAME OVER, BEFORE LEADERBOARD) -->
+      <div class="overlay hidden" id="overlay-survey">
+        <div class="survey-modal" id="survey-modal-card">
+          <div class="survey-header">
+            <span class="cover-badge" style="background: var(--blue); color: var(--ink);">REFLEKSI SINGKAT</span>
+            <h2 class="survey-title">📋 KUESIONER SINGKAT: HAK TROTOAR &amp; KORUPSI MINOR</h2>
+            <p class="survey-sub">Sebelum melihat skor &amp; leaderboard, jawab 3 pertanyaan cepat ini!</p>
+          </div>
+
+          <div class="survey-q-card" data-q="0">
+            <div class="survey-q-title">1. Menurutmu, naik motor atau parkir sembarangan di trotoar termasuk bentuk korupsi minor (mengambil hak publik)?</div>
+            <div class="survey-options">
+              <button type="button" class="survey-opt-btn" data-q="0" data-val="Sangat Setuju">Sangat Setuju</button>
+              <button type="button" class="survey-opt-btn" data-q="0" data-val="Setuju">Setuju</button>
+              <button type="button" class="survey-opt-btn" data-q="0" data-val="Ragu-ragu">Ragu-ragu</button>
+              <button type="button" class="survey-opt-btn" data-q="0" data-val="Tidak Setuju">Tidak Setuju</button>
+            </div>
+          </div>
+
+          <div class="survey-q-card" data-q="1">
+            <div class="survey-q-title">2. Siapa yang paling dirugikan ketika trotoar &amp; jalur kuning (guiding block) dialihfungsikan?</div>
+            <div class="survey-options">
+              <button type="button" class="survey-opt-btn" data-q="1" data-val="Pejalan kaki yang terpaksa turun ke jalan raya">Pejalan kaki yang terpaksa turun ke jalan raya</button>
+              <button type="button" class="survey-opt-btn" data-q="1" data-val="Penyandang disabilitas, lansia &amp; anak sekolah">Penyandang disabilitas, lansia &amp; anak sekolah</button>
+              <button type="button" class="survey-opt-btn" data-q="1" data-val="Semua pengguna jalan jadi tidak aman">Semua pengguna jalan jadi tidak aman</button>
+              <button type="button" class="survey-opt-btn" data-q="1" data-val="Semuanya benar">Semuanya benar</button>
+            </div>
+          </div>
+
+          <div class="survey-q-card" data-q="2">
+            <div class="survey-q-title">3. Komitmen kecil apa yang paling mungkin kamu lakukan setelah main game ini?</div>
+            <div class="survey-options">
+              <button type="button" class="survey-opt-btn" data-q="2" data-val="Tidak pernah melanggar &amp; menghormati hak pejalan kaki">Tidak pernah melanggar &amp; menghormati hak pejalan kaki</button>
+              <button type="button" class="survey-opt-btn" data-q="2" data-val="Berani menegur sopan / melapor pelanggaran">Berani menegur sopan / melapor pelanggaran</button>
+              <button type="button" class="survey-opt-btn" data-q="2" data-val="Mengajak teman &amp; keluarga peduli hak trotoar">Mengajak teman &amp; keluarga peduli hak trotoar</button>
+              <button type="button" class="survey-opt-btn" data-q="2" data-val="Belum tahu">Belum tahu</button>
+            </div>
+          </div>
+
+          <div class="survey-error" id="survey-error"></div>
+          <div class="end-actions">
+            <button type="button" class="btn-comic btn-big-start" id="btn-submit-survey">KIRIM &amp; LIHAT LEADERBOARD →</button>
+          </div>
         </div>
       </div>
 
@@ -572,21 +940,53 @@
           <div class="news-masthead">
             <h2>📰 KORAN KOTA SORE</h2>
             <div class="news-meta">
-              <span>EDISI KHUSUS PEJALAN KAKI</span>
-              <span id="news-status-tag">LAPORAN UTAMA</span>
+              <span id="news-reporter">PELAPOR: BUDI</span>
+              <span id="news-status-tag">LAPORAN ENDLESS</span>
             </div>
           </div>
-          <div class="news-headline" id="news-headline">SISWI SMA BERHASIL PULANG AMAN!</div>
+          <div class="news-headline" id="news-headline">AKSI BUDI JELAJAHI TROTOAR KOTA JADI SOROTAN!</div>
           <div class="news-stats-grid">
-            <div class="news-stat"><span>Jarak Tempuh</span><strong id="end-dist">1000m</strong></div>
-            <div class="news-stat"><span>Pelanggar Difoto</span><strong id="end-photos">0</strong></div>
+            <div class="news-stat highlight"><span>Skor Akhir</span><strong id="end-score">0</strong></div>
+            <div class="news-stat highlight"><span>🏆 High Score</span><strong id="end-hi">0</strong></div>
+            <div class="news-stat"><span>Stage Tertinggi</span><strong id="end-stage">Stage 1</strong></div>
+            <div class="news-stat"><span>Kecepatan Maks</span><strong id="end-speed">1.0x</strong></div>
+            <div class="news-stat"><span>Pelanggar Dijepret</span><strong id="end-photos">0</strong></div>
             <div class="news-stat"><span>Warga Dibantu</span><strong id="end-helped">0</strong></div>
-            <div class="news-stat"><span>Skor Akhir</span><strong id="end-score">0</strong></div>
+            <div class="news-stat"><span>Rintangan Dihindari</span><strong id="end-dodged">0</strong></div>
+            <div class="news-stat"><span>Siklus Siang/Malam</span><strong id="end-cycles">0</strong></div>
           </div>
-          <div class="news-edu" id="news-edu">
-            <strong>💡 Tahukah Kamu?</strong> Trotoar dan ubin kuning (<em>guiding block</em>) adalah hak mutlak pejalan kaki dan penyandang disabilitas. Mari bersama menjaga ruang publik agar aman bagi semua!
+          <div class="news-edu">
+            <strong>💡 Catatan Redaksi:</strong> Trotoar yang berlubang, dipenuhi kabel menjuntai, galian tanpa pengaman, dan pemotor yang melanggar membahayakan semua pejalan kaki. Mari bersama jaga hak pejalan kaki!
           </div>
-          <button class="btn-comic btn-big-start" id="btn-replay">🔄 MAIN LAGI!</button>
+
+          <div class="lb-section">
+            <div class="lb-header">
+              <span>🏆 LEADERBOARD LOKAL (TOP 10)</span>
+              <span style="font-size: 0.72rem; color: #57534e;">Tersimpan di perangkat ini</span>
+            </div>
+            <div class="lb-table-wrap">
+              <table class="lb-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Username</th>
+                    <th>Skor</th>
+                    <th>Stage</th>
+                    <th>📸 / 🦯</th>
+                    <th>Waktu</th>
+                  </tr>
+                </thead>
+                <tbody id="end-lb-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sync-status-bar" id="survey-sync-status">💾 Tersimpan Lokal (Offline / URL belum diatur)</div>
+
+          <div class="end-actions">
+            <button class="btn-comic btn-big-start" id="btn-replay">🔄 MAIN LAGI!</button>
+            <button class="btn-comic btn-lb-open" id="btn-change-player">🏠 KEMBALI KE MAIN MENU</button>
+          </div>
         </div>
       </div>
     </main>
@@ -600,6 +1000,11 @@
   </div>
 
   <script>
+    /* =====================================================================
+       0. KONFIGURASI GOOGLE SHEETS (APPS SCRIPT WEB APP)
+       ===================================================================== */
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyfTSQG4hLIcmb9AO5-Y3AyuEhlDk9mWCAI5WGyt9ug8B7Tx-LddZf85Vxowi8-e_GQAg/exec";
+
     /* =====================================================================
        1. WEB AUDIO API — CARTOON SOUND EFFECTS
        ===================================================================== */
@@ -619,7 +1024,7 @@
 
       toggle() {
         this.muted = !this.muted;
-        document.getElementById('btn-mute').textContent = this.muted ? '🔇 Bisu' : '🔊 Suara';
+        document.getElementById('btn-mute').textContent = this.muted ? '🔇' : '🔊';
         if (!this.muted) {
           this.init();
           this.playMove();
@@ -635,11 +1040,11 @@
         const g = this.ctx.createGain();
         o.type = 'sine';
         o.frequency.setValueAtTime(320, t);
-        o.frequency.exponentialRampToValueAtTime(560, t + 0.06);
-        g.gain.setValueAtTime(0.09, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+        o.frequency.exponentialRampToValueAtTime(560, t + 0.055);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
         o.connect(g); g.connect(this.ctx.destination);
-        o.start(t); o.stop(t + 0.075);
+        o.start(t); o.stop(t + 0.07);
       },
 
       playCamera() {
@@ -650,7 +1055,7 @@
         const o = this.ctx.createOscillator();
         const g = this.ctx.createGain();
         o.type = 'square';
-        o.frequency.setValueAtTime(1400, t);
+        o.frequency.setValueAtTime(1450, t);
         o.frequency.exponentialRampToValueAtTime(220, t + 0.055);
         g.gain.setValueAtTime(0.11, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
@@ -670,13 +1075,48 @@
           o1.type = 'sawtooth'; o2.type = 'square';
           o1.frequency.setValueAtTime(440, t);
           o2.frequency.setValueAtTime(554, t);
-          g.gain.setValueAtTime(0.055, t);
+          g.gain.setValueAtTime(0.05, t);
           g.gain.exponentialRampToValueAtTime(0.001, t + dur);
           o1.connect(g); o2.connect(g); g.connect(this.ctx.destination);
           o1.start(t); o2.start(t); o1.stop(t + dur); o2.stop(t + dur);
         };
-        beep(0, 0.12);
-        beep(0.16, 0.16);
+        beep(0, 0.11);
+        beep(0.15, 0.15);
+      },
+
+      playStageUp() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        [440, 554.37, 659.25, 880].forEach((f, i) => {
+          const t = this.ctx.currentTime + i * 0.07;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.1, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.24);
+        });
+      },
+
+      playDayNight(toNight) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const notes = toNight ? [660, 520, 390] : [390, 520, 660];
+        notes.forEach((f, i) => {
+          const t = this.ctx.currentTime + i * 0.09;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.09, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + 0.24);
+        });
       },
 
       playWhistle() {
@@ -690,11 +1130,11 @@
         o.frequency.setValueAtTime(2100, t);
         o.frequency.linearRampToValueAtTime(2550, t + 0.15);
         o.frequency.linearRampToValueAtTime(2200, t + 0.35);
-        o.frequency.linearRampToValueAtTime(2600, t + 0.55);
-        g.gain.setValueAtTime(0.12, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        o.frequency.linearRampToValueAtTime(2600, t + 0.52);
+        g.gain.setValueAtTime(0.11, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
         o.connect(g); g.connect(this.ctx.destination);
-        o.start(t); o.stop(t + 0.62);
+        o.start(t); o.stop(t + 0.58);
       },
 
       playHelp() {
@@ -702,15 +1142,15 @@
         this.init();
         if (!this.ctx) return;
         [523.25, 659.25, 783.99].forEach((f, i) => {
-          const t = this.ctx.currentTime + i * 0.07;
+          const t = this.ctx.currentTime + i * 0.065;
           const o = this.ctx.createOscillator();
           const g = this.ctx.createGain();
           o.type = 'triangle';
           o.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.1, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          g.gain.setValueAtTime(0.09, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
           o.connect(g); g.connect(this.ctx.destination);
-          o.start(t); o.stop(t + 0.19);
+          o.start(t); o.stop(t + 0.18);
         });
       },
 
@@ -722,7 +1162,7 @@
         const o = this.ctx.createOscillator();
         const g = this.ctx.createGain();
         o.type = 'sawtooth';
-        o.frequency.setValueAtTime(180, t);
+        o.frequency.setValueAtTime(185, t);
         o.frequency.exponentialRampToValueAtTime(55, t + 0.24);
         g.gain.setValueAtTime(0.16, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
@@ -730,72 +1170,232 @@
         o.start(t); o.stop(t + 0.27);
       },
 
-      playWin() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          const t = this.ctx.currentTime + i * 0.11;
-          const o = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.12, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-          o.connect(g); g.connect(this.ctx.destination);
-          o.start(t); o.stop(t + 0.34);
-        });
-      },
-
       playGameOver() {
         if (this.muted) return;
         this.init();
         if (!this.ctx) return;
         [392, 349.23, 311.13, 261.63].forEach((f, i) => {
-          const t = this.ctx.currentTime + i * 0.14;
+          const t = this.ctx.currentTime + i * 0.13;
           const o = this.ctx.createOscillator();
           const g = this.ctx.createGain();
           o.type = 'sawtooth';
           o.frequency.setValueAtTime(f, t);
           g.gain.setValueAtTime(0.08, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
           o.connect(g); g.connect(this.ctx.destination);
-          o.start(t); o.stop(t + 0.3);
+          o.start(t); o.stop(t + 0.28);
         });
       }
     };
 
     /* =====================================================================
-       2. GAME CONSTANTS & STATE
+       2. CONSTANTS, STAGE DEFINITIONS & GAME STATE
        ===================================================================== */
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
     const W = 960;
     const H = 540;
     const INK = '#1e1b18';
-
-    // 3 sidewalk lanes (0 = top/ruko side, 1 = middle yellow guiding block, 2 = bottom/curb side)
     const LANE_Y = [220, 295, 370];
-    const GOAL_DISTANCE = 1000;
+    const BASE_SPEED = 250;
+    const HI_KEY = 'trotoar_rush_endless_hi_v1';
+    const LB_KEY = 'trotoar_rush_leaderboard_v1';
+    const USER_KEY = 'trotoar_rush_last_user_v1';
+    const SURVEY_KEY = 'trotoar_rush_survey_v1';
+
+    const STAGE_NAMES = [
+      'Depan Sekolah',
+      'Kawasan PKL',
+      'Zona Galian & Kabel',
+      'Jalur Macet Protokol',
+      'Mode Ekstrem'
+    ];
+
+    function getStageName(stageNum) {
+      return STAGE_NAMES[Math.min(stageNum - 1, STAGE_NAMES.length - 1)];
+    }
+
+    function loadHighScore() {
+      try {
+        return parseInt(localStorage.getItem(HI_KEY) || '0', 10) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveHighScore(val) {
+      try {
+        localStorage.setItem(HI_KEY, String(val));
+      } catch (e) {}
+    }
+
+    function loadLastUsername() {
+      try {
+        return localStorage.getItem(USER_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function saveLastUsername(name) {
+      try {
+        localStorage.setItem(USER_KEY, name);
+      } catch (e) {}
+    }
+
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LB_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function formatShortDate(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const mi = String(dateObj.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm} ${hh}:${mi}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function saveToLeaderboard(entry) {
+      const list = loadLeaderboard();
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score || b.stage - a.stage);
+      const top10 = list.slice(0, 10);
+      try {
+        localStorage.setItem(LB_KEY, JSON.stringify(top10));
+      } catch (e) {}
+      return top10;
+    }
+
+    function saveSurveyResponse(record) {
+      try {
+        const raw = localStorage.getItem(SURVEY_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(list)) {
+          list.push(record);
+          localStorage.setItem(SURVEY_KEY, JSON.stringify(list));
+        }
+      } catch (e) {}
+    }
+
+    function isGoogleSheetConfigured() {
+      return (
+        typeof GOOGLE_SHEET_URL === 'string' &&
+        GOOGLE_SHEET_URL.trim() !== '' &&
+        GOOGLE_SHEET_URL.trim() !== 'PASTE_URL_WEB_APP_APPS_SCRIPT_DISINI'
+      );
+    }
+
+    async function sendSurveyToGoogleSheet(payload) {
+      if (!isGoogleSheetConfigured()) return false;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      try {
+        await fetch(GOOGLE_SHEET_URL.trim(), {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        return true;
+      } catch (e) {
+        clearTimeout(timeoutId);
+        return false;
+      }
+    }
+
+    let isSubmittingSurvey = false;
+    const surveyAnswers = [null, null, null];
+
+    function resetSurveyUI() {
+      surveyAnswers[0] = null;
+      surveyAnswers[1] = null;
+      surveyAnswers[2] = null;
+      document.getElementById('survey-error').textContent = '';
+      document.querySelectorAll('.survey-opt-btn').forEach(btn => btn.classList.remove('selected'));
+    }
+
+    function renderLeaderboardTable(tbodyId, highlightId = null, isNewRecord = false) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const list = loadLeaderboard();
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="lb-empty">Belum ada data skor. Jadilah pelapor pertama!</td></tr>';
+        return;
+      }
+
+      const medals = ['🥇', '🥈', '🥉'];
+      tbody.innerHTML = list.map((item, idx) => {
+        const rankLabel = idx < 3 ? medals[idx] : `#${idx + 1}`;
+        const isCurrent = highlightId && item.id === highlightId;
+        const badge = isCurrent
+          ? `<span class="lb-badge-new">${isNewRecord ? 'REKOR BARU!' : 'BARU!'}</span>`
+          : '';
+        return `
+          <tr class="${isCurrent ? 'lb-row-new' : ''}">
+            <td>${rankLabel}</td>
+            <td>${escapeHTML(item.username)}${badge}</td>
+            <td>${item.score}</td>
+            <td>Stg ${item.stage}</td>
+            <td>${item.photos} / ${item.helped}</td>
+            <td>${escapeHTML(item.date)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Pre-generated twinkling stars for Night Mode
+    const STARS = Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 97) % W,
+      y: 14 + ((i * 53) % 120),
+      r: 1.4 + (i % 3) * 0.8,
+      phase: i * 0.7
+    }));
 
     const state = {
       running: false,
-      distance: 0,
-      speed: 255, // pixels per second
+      paused: false,
+      username: 'Budi',
+      lastEntryId: null,
       score: 0,
+      scoreFloat: 0,
+      highScore: loadHighScore(),
+      stage: 1,
+      speedMult: 1.0,
+      maxSpeedMult: 1.0,
+      speed: BASE_SPEED,
       hp: 3,
       photos: 0,
       helped: 0,
-      viral: 0, // 0..100
-      viralTimer: 0, // seconds remaining when active
+      dodged: 0,
+      cycles: 0,
+      isNight: false,
+      nightFactor: 0, // 0 = Day, 1 = Night (smooth lerp)
+      viral: 0,
+      viralTimer: 0,
       scrollX: 0,
       bgScrollX: 0,
       spawnTimer: 1.0,
-      roadCarTimer: 0.8,
+      roadCarTimer: 0.7,
       shakeTimer: 0,
       flashAlpha: 0,
       snapCooldown: 0,
       snapConeTimer: 0,
+      banner: { text: '', sub: '', bg: '#ffd23f', timer: 0 },
+      timeNotice: { text: '', timer: 0 },
       player: {
         x: 155,
         lane: 1,
@@ -809,8 +1409,19 @@
     };
 
     /* =====================================================================
-       3. HELPER DRAWING UTILITIES (CARTOON / COMIC STYLE)
+       3. COLOR & DRAWING HELPERS
        ===================================================================== */
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function lerpRGB(c1, c2, t) {
+      const r = Math.round(lerp(c1[0], c2[0], t));
+      const g = Math.round(lerp(c1[1], c2[1], t));
+      const b = Math.round(lerp(c1[2], c2[2], t));
+      return `rgb(${r},${g},${b})`;
+    }
+
     function roundRect(x, y, w, h, r, fill, stroke = INK, lw = 3) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -831,105 +1442,103 @@
     }
 
     function addPopup(x, y, text, bg = '#ffd23f', color = INK) {
-      state.popups.push({
-        x, y, text, bg, color,
-        life: 1.05,
-        maxLife: 1.05
-      });
+      state.popups.push({ x, y, text, bg, color, life: 1.05 });
+    }
+
+    function showBanner(text, sub = '', bg = '#ffd23f') {
+      state.banner = { text, sub, bg, timer: 2.3 };
     }
 
     /* =====================================================================
-       4. ENTITY SPAWNERS
+       4. FAIR OBSTACLE WAVE SPAWNER (ALL 8 OBSTACLES + NPCs)
        ===================================================================== */
-    function spawnObstacle() {
-      const zone = state.distance < 333 ? 1 : (state.distance < 666 ? 2 : 3);
-      const roll = Math.random();
+    function createObstacleInLane(type, lane, xOffset = 0) {
+      const x = W + 85 + xOffset;
+      const y = LANE_Y[lane];
 
-      // 1. Vulnerable Pedestrian (Bapak Tunanetra / Anak SD) — ~20%
-      if (roll < 0.20) {
+      switch (type) {
+        case 'hole':
+          return { type: 'hole', lane, x, y, w: 68, h: 36, speedMult: 1.0, hit: false, counted: false };
+        case 'broken_tile':
+          return { type: 'broken_tile', lane, x, y, w: 74, h: 38, speedMult: 1.0, hit: false, counted: false };
+        case 'broken_guide':
+          return { type: 'broken_guide', lane: 1, x, y: LANE_Y[1], w: 76, h: 38, speedMult: 1.0, hit: false, counted: false };
+        case 'cable':
+          return { type: 'cable', lane, x, y, w: 56, h: 52, speedMult: 1.0, sparkPhase: Math.random() * 6, hit: false, counted: false };
+        case 'excavation':
+          return { type: 'excavation', lane, x, y, w: 88, h: 46, speedMult: 1.0, hit: false, counted: false };
+        case 'cart':
+          return { type: 'cart', lane, x, y, w: 84, h: 50, speedMult: 1.0, hit: false, counted: false };
+        case 'parked':
+          return { type: 'parked', lane: 1, x, y: LANE_Y[1], w: 76, h: 44, speedMult: 1.0, photographed: false, hit: false, counted: false };
+        case 'rider':
+          SFX.playHorn();
+          return {
+            type: 'rider', lane, x: W + 95, y, w: 86, h: 46,
+            warnTimer: Math.max(0.48, 0.85 - (state.speedMult - 1) * 0.2),
+            speedMult: 1.75 + Math.min(0.6, (state.stage - 1) * 0.08),
+            fleeing: false, hit: false, counted: false
+          };
+      }
+    }
+
+    function spawnWave() {
+      // 18% chance to spawn a friendly pedestrian NPC
+      if (Math.random() < 0.18) {
         const isBlind = Math.random() < 0.55;
         const lane = isBlind ? 1 : (Math.random() < 0.5 ? 0 : 2);
         state.entities.push({
           type: 'pedestrian',
           variant: isBlind ? 'blind' : 'kid',
           lane,
-          x: W + 60,
+          x: W + 65,
           y: LANE_Y[lane],
           w: 44,
           h: 58,
-          speedMult: 0.72,
+          speedMult: 0.78,
           helped: false
         });
         return;
       }
 
-      // 2. Parked Motorbike on Guiding Block (middle lane) — ~22%
-      if (roll < 0.42) {
-        state.entities.push({
-          type: 'parked',
-          lane: 1,
-          x: W + 70,
-          y: LANE_Y[1],
-          w: 76,
-          h: 44,
-          speedMult: 1.0,
-          photographed: false,
-          hit: false
-        });
-        return;
+      // Stage-weighted obstacle pools
+      let pool = ['hole', 'broken_tile', 'broken_guide', 'cart', 'parked'];
+      if (state.stage === 1) {
+        pool = ['hole', 'broken_tile', 'broken_guide', 'cart', 'parked', 'rider'];
+      } else if (state.stage === 2) {
+        pool = ['cart', 'cart', 'parked', 'hole', 'broken_tile', 'rider', 'cable'];
+      } else if (state.stage === 3) {
+        pool = ['excavation', 'excavation', 'cable', 'cable', 'hole', 'broken_guide', 'broken_tile', 'rider'];
+      } else {
+        pool = ['hole', 'broken_tile', 'broken_guide', 'cable', 'excavation', 'cart', 'parked', 'rider', 'rider'];
       }
 
-      // 3. PKL Cart (1 lane, or 2 lanes in Zone 2/3 with guaranteed safe gap) — ~28%
-      if (roll < 0.70) {
-        const twoLanes = zone >= 2 && Math.random() < 0.42;
-        if (twoLanes) {
-          const openLane = Math.floor(Math.random() * 3);
-          for (let l = 0; l < 3; l++) {
-            if (l !== openLane) {
-              state.entities.push({
-                type: 'cart',
-                lane: l,
-                x: W + 80,
-                y: LANE_Y[l],
-                w: 84,
-                h: 50,
-                speedMult: 1.0,
-                hit: false
-              });
-            }
-          }
-        } else {
-          const lane = Math.floor(Math.random() * 3);
-          state.entities.push({
-            type: 'cart',
-            lane,
-            x: W + 80,
-            y: LANE_Y[lane],
-            w: 84,
-            h: 50,
-            speedMult: 1.0,
-            hit: false
-          });
+      // Guarantee fairness: pick 1 open lane that will ALWAYS remain passable in this wave
+      const openLane = Math.floor(Math.random() * 3);
+      const twoObstaclesChance = Math.min(0.62, 0.22 + (state.stage - 1) * 0.11);
+      const count = Math.random() < twoObstaclesChance ? 2 : 1;
+
+      const blockedLanes = [0, 1, 2].filter(l => l !== openLane);
+      // Shuffle blockedLanes
+      if (Math.random() < 0.5) blockedLanes.reverse();
+      const chosenLanes = blockedLanes.slice(0, count);
+
+      let riderSpawned = false;
+      for (const lane of chosenLanes) {
+        let type = pool[Math.floor(Math.random() * pool.length)];
+
+        // Enforce lane-specific types so openLane is never accidentally blocked
+        if ((type === 'broken_guide' || type === 'parked') && lane !== 1) {
+          type = Math.random() < 0.5 ? 'hole' : 'broken_tile';
         }
-        return;
-      }
-
-      // 4. Sidewalk Motorbike Rider (with warning sign before zooming) — ~30%
-      if (state.viralTimer <= 0) {
-        const lane = Math.floor(Math.random() * 3);
-        SFX.playHorn();
-        state.entities.push({
-          type: 'rider',
-          lane,
-          x: W + 90,
-          y: LANE_Y[lane],
-          w: 86,
-          h: 46,
-          warnTimer: 0.85,
-          speedMult: 1.85 + zone * 0.14,
-          fleeing: false,
-          hit: false
-        });
+        if (type === 'rider') {
+          if (riderSpawned || state.viralTimer > 0) {
+            type = 'excavation';
+          } else {
+            riderSpawned = true;
+          }
+        }
+        state.entities.push(createObstacleInLane(type, lane));
       }
     }
 
@@ -938,20 +1547,19 @@
       const isAngkot = Math.random() < 0.45;
       state.roadCars.push({
         x: W + 140,
-        y: 455 + Math.random() * 38,
+        y: 454 + Math.random() * 36,
         w: isAngkot ? 130 : 110,
         h: 46,
         color: isAngkot ? '#38bdf8' : colors[Math.floor(Math.random() * colors.length)],
-        isAngkot,
-        speed: 440 + Math.random() * 190
+        speed: (430 + Math.random() * 190) * Math.min(1.5, state.speedMult)
       });
     }
 
     /* =====================================================================
-       5. PLAYER CONTROLS & CAMERA SNAP MECHANIC
+       5. CONTROLS, CAMERA SNAP & VIRAL SHIELD
        ===================================================================== */
     function moveLane(dir) {
-      if (!state.running) return;
+      if (!state.running || state.paused) return;
       const next = Math.max(0, Math.min(2, state.player.lane + dir));
       if (next !== state.player.lane) {
         state.player.lane = next;
@@ -959,19 +1567,50 @@
       }
     }
 
+    function addScore(points) {
+      state.scoreFloat += points;
+      const newScore = Math.floor(state.scoreFloat);
+      if (newScore > state.score) {
+        state.score = newScore;
+        checkMilestones();
+      }
+    }
+
+    function checkMilestones() {
+      // 1. Stage up every 500 points
+      const expectedStage = Math.floor(state.score / 500) + 1;
+      if (expectedStage > state.stage) {
+        state.stage = expectedStage;
+        SFX.playStageUp();
+        showBanner(`STAGE ${state.stage}!`, getStageName(state.stage).toUpperCase(), '#ffd23f');
+      }
+
+      // 2. Day / Night cycle every 1000 points (Google Dino style)
+      const cycleIndex = Math.floor(state.score / 1000);
+      const shouldBeNight = cycleIndex % 2 === 1;
+      if (shouldBeNight !== state.isNight) {
+        state.isNight = shouldBeNight;
+        state.cycles++;
+        SFX.playDayNight(shouldBeNight);
+        state.timeNotice = {
+          text: shouldBeNight ? '🌙 MODE MALAM!' : '☀️ MODE SIANG!',
+          timer: 2.2
+        };
+      }
+    }
+
     function triggerSnap() {
-      if (!state.running || state.snapCooldown > 0) return;
-      state.snapCooldown = 0.45;
+      if (!state.running || state.paused || state.snapCooldown > 0) return;
+      state.snapCooldown = 0.42;
       state.snapConeTimer = 0.22;
-      state.flashAlpha = 0.42;
+      state.flashAlpha = 0.4;
       SFX.playCamera();
 
       const mult = state.viralTimer > 0 ? 2 : 1;
       let snappedAny = false;
 
       for (const e of state.entities) {
-        // Check if entity is in front of Sari within camera reach
-        const inFront = e.x > state.player.x + 10 && e.x < state.player.x + 340;
+        const inFront = e.x > state.player.x + 10 && e.x < state.player.x + 350;
         const laneNear = Math.abs(e.lane - state.player.lane) <= 1;
 
         if (e.type === 'rider' && !e.fleeing && e.warnTimer <= 0 && inFront && laneNear) {
@@ -979,22 +1618,22 @@
           snappedAny = true;
           state.photos++;
           const pts = 150 * mult;
-          state.score += pts;
+          addScore(pts);
           addViral(25);
-          addPopup(e.x, e.y - 45, `CEKREK! +${pts}`, '#38bdf8', '#ffffff');
+          addPopup(e.x, e.y - 46, `CEKREK! +${pts}`, '#38bdf8', '#ffffff');
         } else if (e.type === 'parked' && !e.photographed && inFront && laneNear) {
           e.photographed = true;
           snappedAny = true;
           state.photos++;
           const pts = 100 * mult;
-          state.score += pts;
+          addScore(pts);
           addViral(20);
           addPopup(e.x, e.y - 42, `CEKREK! +${pts}`, '#38bdf8', '#ffffff');
         }
       }
 
       if (!snappedAny) {
-        addPopup(state.player.x + 60, state.player.y - 52, 'CEKREK!', '#ffffff', INK);
+        addPopup(state.player.x + 62, state.player.y - 54, 'CEKREK!', '#ffffff', INK);
       }
     }
 
@@ -1002,58 +1641,68 @@
       if (state.viralTimer > 0) return;
       state.viral = Math.min(100, state.viral + amount);
       if (state.viral >= 100) {
-        activateViralMode();
-      }
-    }
+        state.viralTimer = 6.0;
+        state.viral = 100;
+        SFX.playWhistle();
+        showBanner('📣 SUARA WARGA VIRAL!', '2X SKOR + PERISAI PENERTIBAN!', '#86efac');
+        document.getElementById('stage-wrap').classList.add('viral-border');
+        document.getElementById('bar-viral').classList.add('active');
 
-    function activateViralMode() {
-      state.viralTimer = 6.0;
-      state.viral = 100;
-      SFX.playWhistle();
-      addPopup(W / 2, 165, 'PRIIIT! PENERTIBAN 2X SKOR!', '#ffd23f', '#991b1b');
-      document.getElementById('stage-wrap').classList.add('viral-border');
-      document.getElementById('bar-viral').classList.add('active');
-
-      // Force all active sidewalk riders to flee to the road immediately
-      for (const e of state.entities) {
-        if (e.type === 'rider' && !e.fleeing) {
-          e.fleeing = true;
-          e.warnTimer = 0;
+        for (const e of state.entities) {
+          if (e.type === 'rider' && !e.fleeing) {
+            e.fleeing = true;
+            e.warnTimer = 0;
+          }
         }
       }
     }
 
     function damagePlayer() {
       if (state.player.invuln > 0) return;
+      // Viral shield protects Budi!
+      if (state.viralTimer > 0) {
+        addPopup(state.player.x + 20, state.player.y - 54, '🛡️ TERLINDUNGI!', '#86efac', INK);
+        return;
+      }
+
       state.hp--;
-      state.player.invuln = 1.6;
+      state.player.invuln = 1.5;
       state.shakeTimer = 0.35;
       SFX.playHit();
       addPopup(state.player.x + 20, state.player.y - 55, 'ADUH! -1 ❤️', '#ff4d4d', '#ffffff');
       if (state.hp <= 0) {
-        endGame(false);
+        endGame();
       }
     }
 
+    function togglePause() {
+      if (!state.running) return;
+      state.paused = !state.paused;
+      document.getElementById('overlay-pause').classList.toggle('hidden', !state.paused);
+      document.getElementById('btn-pause').textContent = state.paused ? '▶️' : '⏸️';
+    }
+
     /* =====================================================================
-       6. UPDATE LOOP (DELTA TIME)
+       6. UPDATE LOOP
        ===================================================================== */
     function update(dt) {
-      if (!state.running) return;
+      if (!state.running || state.paused) return;
 
-      // Zone-based speed scaling
-      const zone = state.distance < 333 ? 1 : (state.distance < 666 ? 2 : 3);
-      state.speed = 250 + (zone - 1) * 45 + (state.viralTimer > 0 ? 35 : 0);
+      // Progressive speed scaling (smoothly grows with score & stage)
+      state.speedMult = Math.min(2.6, 1.0 + (state.score / 2200) + (state.stage - 1) * 0.06);
+      if (state.speedMult > state.maxSpeedMult) state.maxSpeedMult = state.speedMult;
+      state.speed = BASE_SPEED * state.speedMult + (state.viralTimer > 0 ? 28 : 0);
 
-      // Advance distance (approx 22 meters/sec -> ~45 seconds to reach 1000m)
-      state.distance = Math.min(GOAL_DISTANCE, state.distance + (state.speed * dt) / 11.5);
+      // Passive score from running
+      const mult = state.viralTimer > 0 ? 2 : 1;
+      addScore(dt * 18 * state.speedMult * mult);
+
       state.scrollX += state.speed * dt;
-      state.bgScrollX += state.speed * 0.35 * dt;
+      state.bgScrollX += state.speed * 0.34 * dt;
 
-      if (state.distance >= GOAL_DISTANCE) {
-        endGame(true);
-        return;
-      }
+      // Smooth Day/Night transition
+      const targetNight = state.isNight ? 1 : 0;
+      state.nightFactor += (targetNight - state.nightFactor) * Math.min(1, dt * 1.8);
 
       // Timers
       if (state.player.invuln > 0) state.player.invuln = Math.max(0, state.player.invuln - dt);
@@ -1061,8 +1710,9 @@
       if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 1.8);
       if (state.snapCooldown > 0) state.snapCooldown = Math.max(0, state.snapCooldown - dt);
       if (state.snapConeTimer > 0) state.snapConeTimer = Math.max(0, state.snapConeTimer - dt);
+      if (state.banner.timer > 0) state.banner.timer = Math.max(0, state.banner.timer - dt);
+      if (state.timeNotice.timer > 0) state.timeNotice.timer = Math.max(0, state.timeNotice.timer - dt);
 
-      // Viral mode countdown
       if (state.viralTimer > 0) {
         state.viralTimer -= dt;
         state.viral = Math.max(0, (state.viralTimer / 6.0) * 100);
@@ -1074,35 +1724,36 @@
         }
       }
 
-      // Smooth player lane movement & walking animation
+      // Player smooth lane lerp & walk cycle
       const targetY = LANE_Y[state.player.lane];
       state.player.y += (targetY - state.player.y) * Math.min(1, dt * 16);
-      state.player.walkPhase += dt * 11;
+      state.player.walkPhase += dt * (10 + state.speedMult * 3.5);
 
-      // Spawners
+      // Spawners (interval tightens with speedMult, with safe minimum gap)
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
-        spawnObstacle();
-        state.spawnTimer = Math.max(0.75, 1.48 - zone * 0.16) + Math.random() * 0.35;
+        spawnWave();
+        const baseGap = Math.max(0.62, 1.42 / Math.pow(state.speedMult, 0.72));
+        state.spawnTimer = baseGap + Math.random() * 0.28;
       }
 
       state.roadCarTimer -= dt;
       if (state.roadCarTimer <= 0) {
         spawnRoadCar();
-        state.roadCarTimer = 0.75 + Math.random() * 0.9;
+        state.roadCarTimer = 0.7 + Math.random() * 0.85;
       }
 
-      // Update decorative road cars
+      // Road cars
       for (let i = state.roadCars.length - 1; i >= 0; i--) {
         const c = state.roadCars[i];
         c.x -= c.speed * dt;
         if (c.x < -180) state.roadCars.splice(i, 1);
       }
 
-      // Update sidewalk entities & collisions
-      const mult = state.viralTimer > 0 ? 2 : 1;
+      // Entities & collisions
       for (let i = state.entities.length - 1; i >= 0; i--) {
         const e = state.entities[i];
+        if (e.type === 'cable') e.sparkPhase += dt * 14;
 
         if (e.type === 'rider' && e.warnTimer > 0) {
           e.warnTimer -= dt;
@@ -1110,14 +1761,12 @@
         }
 
         if (e.type === 'rider' && e.fleeing) {
-          // Swerve down onto asphalt road and zoom away
           e.x -= state.speed * 1.6 * dt;
           e.y += 280 * dt;
         } else {
           e.x -= state.speed * e.speedMult * dt;
         }
 
-        // Interaction with Sari
         const dx = Math.abs(e.x - state.player.x);
         const dy = Math.abs(e.y - state.player.y);
 
@@ -1125,29 +1774,37 @@
           if (!e.helped && dx < 58 && Math.abs(e.lane - state.player.lane) <= 1) {
             e.helped = true;
             state.helped++;
-            const pts = 200 * mult;
-            state.score += pts;
+            const pts = 180 * mult;
+            addScore(pts);
+            addViral(15);
             let extra = '';
             if (state.hp < 3) {
               state.hp++;
               extra = ' +1 ❤️';
             }
             SFX.playHelp();
-            addPopup(e.x, e.y - 54, `MAKASIH DEK! +${pts}${extra}`, '#86efac', INK);
+            addPopup(e.x, e.y - 54, `MAKASIH! +${pts}${extra}`, '#86efac', INK);
           }
-        } else if (!e.hit && !(e.type === 'rider' && e.fleeing)) {
-          if (dx < (e.w * 0.45 + 18) && dy < 30) {
-            e.hit = true;
-            damagePlayer();
+        } else {
+          // Count dodged obstacles once they pass safely behind Budi
+          if (!e.counted && !e.hit && e.x < state.player.x - 45) {
+            e.counted = true;
+            state.dodged++;
+          }
+          if (!e.hit && !(e.type === 'rider' && e.fleeing)) {
+            if (dx < (e.w * 0.42 + 16) && dy < 28) {
+              e.hit = true;
+              damagePlayer();
+            }
           }
         }
 
-        if (e.x < -140 || e.y > H + 80) {
+        if (e.x < -150 || e.y > H + 80) {
           state.entities.splice(i, 1);
         }
       }
 
-      // Update comic popups
+      // Popups
       for (let i = state.popups.length - 1; i >= 0; i--) {
         const p = state.popups[i];
         p.life -= dt;
@@ -1159,56 +1816,122 @@
     }
 
     /* =====================================================================
-       7. CANVAS RENDERER (2D CARTOON / COMIC STYLE)
+       7. CARTOON CANVAS RENDERER (DAY/NIGHT + 8 OBSTACLES + BUDI)
        ===================================================================== */
     function drawBackground() {
-      // 1. Warm Indonesian afternoon sky
+      const nf = state.nightFactor;
+
+      // 1. Sky gradient (Day: bright blue -> Night: deep navy)
       const sky = ctx.createLinearGradient(0, 0, 0, 175);
-      sky.addColorStop(0, '#fb923c');
-      sky.addColorStop(1, '#fef08a');
+      sky.addColorStop(0, lerpRGB([56, 189, 248], [15, 23, 42], nf));
+      sky.addColorStop(1, lerpRGB([186, 230, 253], [30, 41, 82], nf));
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, 175);
 
-      // Sun
-      ctx.beginPath();
-      ctx.arc(820, 62, 34, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffd23f';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = INK;
-      ctx.stroke();
+      // Stars (visible at night)
+      if (nf > 0.15) {
+        ctx.save();
+        for (const s of STARS) {
+          const twinkle = 0.5 + 0.5 * Math.sin(performance.now() * 0.004 + s.phase);
+          ctx.globalAlpha = nf * twinkle;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
 
-      // Scrolling Ruko (Shophouses) & Trees
-      const blockW = 240;
-      const offset = -(state.bgScrollX % blockW);
-      const rukoColors = ['#fca5a5', '#93c5fd', '#a7f3d0', '#ddd6fe'];
-      for (let i = -1; i <= Math.ceil(W / blockW) + 1; i++) {
-        const bx = offset + i * blockW;
-        const idx = Math.abs(Math.floor(state.bgScrollX / blockW) + i) % rukoColors.length;
-
-        // Ruko building
-        roundRect(bx + 10, 58, 145, 108, 6, rukoColors[idx]);
-        // Awning stripes
-        roundRect(bx + 6, 106, 153, 18, 4, '#ff7b29');
-        // Windows
-        roundRect(bx + 26, 72, 34, 24, 3, '#e0f2fe', INK, 2.5);
-        roundRect(bx + 104, 72, 34, 24, 3, '#e0f2fe', INK, 2.5);
-        // Door
-        roundRect(bx + 62, 128, 42, 38, 3, '#78350f', INK, 2.5);
-
-        // Cartoon Tree beside ruko
-        roundRect(bx + 186, 122, 16, 44, 4, '#92400e', INK, 2.5);
+      // Sun (sets) & Crescent Moon (rises)
+      const sunY = lerp(58, 195, nf);
+      if (nf < 0.85) {
+        ctx.save();
+        ctx.globalAlpha = 1 - nf;
         ctx.beginPath();
-        ctx.arc(bx + 194, 106, 28, 0, Math.PI * 2);
-        ctx.fillStyle = '#22c55e';
+        ctx.arc(820, sunY, 32, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffd23f';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = INK;
         ctx.stroke();
+        ctx.restore();
       }
 
-      // Gutter (Selokan) strip
-      ctx.fillStyle = '#64748b';
+      if (nf > 0.15) {
+        const moonY = lerp(195, 58, nf);
+        ctx.save();
+        ctx.globalAlpha = nf;
+        ctx.beginPath();
+        ctx.arc(820, moonY, 26, 0, Math.PI * 2);
+        ctx.fillStyle = '#fef08a';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        // Crescent cutout
+        ctx.beginPath();
+        ctx.arc(832, moonY - 5, 22, 0, Math.PI * 2);
+        ctx.fillStyle = lerpRGB([56, 189, 248], [15, 23, 42], nf);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Clouds (Daytime white -> Night dark slate)
+      const cloudCol = lerpRGB([255, 255, 255], [51, 65, 85], nf);
+      const cOff = -(state.bgScrollX * 0.35) % 340;
+      for (let cx = cOff; cx < W + 200; cx += 340) {
+        ctx.fillStyle = cloudCol;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx + 40, 44, 18, 0, Math.PI * 2);
+        ctx.arc(cx + 62, 38, 22, 0, Math.PI * 2);
+        ctx.arc(cx + 86, 45, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Scrolling Ruko (Shophouses), Trees & Street Lamps
+      const blockW = 240;
+      const offset = -(state.bgScrollX % blockW);
+      const dayRuko = [[252, 165, 165], [147, 197, 253], [167, 243, 208], [221, 214, 254]];
+      const nightRuko = [[71, 85, 105], [51, 65, 85], [63, 76, 98], [58, 65, 92]];
+
+      for (let i = -1; i <= Math.ceil(W / blockW) + 1; i++) {
+        const bx = offset + i * blockW;
+        const idx = Math.abs(Math.floor(state.bgScrollX / blockW) + i) % dayRuko.length;
+
+        roundRect(bx + 10, 58, 145, 108, 6, lerpRGB(dayRuko[idx], nightRuko[idx], nf));
+        roundRect(bx + 6, 106, 153, 18, 4, lerpRGB([255, 123, 41], [154, 52, 18], nf));
+
+        // Windows glow yellow at night!
+        const winCol = lerpRGB([224, 242, 254], [253, 224, 71], nf);
+        roundRect(bx + 26, 72, 34, 24, 3, winCol, INK, 2.5);
+        roundRect(bx + 104, 72, 34, 24, 3, winCol, INK, 2.5);
+        roundRect(bx + 62, 128, 42, 38, 3, '#78350f', INK, 2.5);
+
+        // Street Lamp Pole
+        roundRect(bx + 188, 68, 8, 98, 2, '#64748b', INK, 2);
+        roundRect(bx + 178, 64, 28, 10, 4, '#334155', INK, 2);
+        if (nf > 0.25) {
+          ctx.save();
+          ctx.globalAlpha = nf * 0.42;
+          const glow = ctx.createRadialGradient(bx + 192, 74, 4, bx + 192, 140, 110);
+          glow.addColorStop(0, '#fef08a');
+          glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.moveTo(bx + 184, 74);
+          ctx.lineTo(bx + 200, 74);
+          ctx.lineTo(bx + 265, 225);
+          ctx.lineTo(bx + 120, 225);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Gutter strip
+      ctx.fillStyle = lerpRGB([100, 116, 139], [30, 41, 59], nf);
       ctx.fillRect(0, 164, W, 14);
       ctx.strokeStyle = INK;
       ctx.lineWidth = 3;
@@ -1217,24 +1940,22 @@
       ctx.moveTo(0, 178); ctx.lineTo(W, 178);
       ctx.stroke();
 
-      // 2. 3-Lane Sidewalk (y: 178..416)
-      ctx.fillStyle = '#e2e8f0';
+      // 3. 3-Lane Sidewalk
+      ctx.fillStyle = lerpRGB([226, 232, 240], [100, 116, 139], nf);
       ctx.fillRect(0, 178, W, 238);
 
-      // Paving tile lines
       const tileW = 80;
       const tileOff = -(state.scrollX % tileW);
-      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeStyle = lerpRGB([203, 213, 225], [71, 85, 105], nf);
       ctx.lineWidth = 2;
       for (let x = tileOff; x < W; x += tileW) {
         ctx.beginPath();
-        ctx.moveTo(x, 178);
-        ctx.lineTo(x, 416);
+        ctx.moveTo(x, 178); ctx.lineTo(x, 416);
         ctx.stroke();
       }
 
-      // Lane dividers (subtle)
-      ctx.strokeStyle = '#94a3b8';
+      // Subtle lane dividers
+      ctx.strokeStyle = lerpRGB([148, 163, 184], [51, 65, 85], nf);
       ctx.setLineDash([12, 10]);
       ctx.beginPath();
       ctx.moveTo(0, 258); ctx.lineTo(W, 258);
@@ -1242,8 +1963,8 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Middle Lane Yellow Guiding Block (Textured)
-      ctx.fillStyle = '#ffd23f';
+      // Middle Lane Yellow Guiding Block
+      ctx.fillStyle = lerpRGB([255, 210, 63], [202, 138, 4], nf);
       ctx.fillRect(0, 276, W, 38);
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2.5;
@@ -1252,8 +1973,7 @@
       ctx.moveTo(0, 314); ctx.lineTo(W, 314);
       ctx.stroke();
 
-      // Guiding block tactile ridges
-      ctx.strokeStyle = '#b45309';
+      ctx.strokeStyle = lerpRGB([180, 83, 9], [113, 63, 18], nf);
       ctx.lineWidth = 2.5;
       for (let x = tileOff; x < W; x += 40) {
         ctx.beginPath();
@@ -1263,8 +1983,8 @@
         ctx.stroke();
       }
 
-      // 3. Striped Curb (Kanstin)
-      ctx.fillStyle = '#ffffff';
+      // 4. Striped Curb
+      ctx.fillStyle = lerpRGB([255, 255, 255], [148, 163, 184], nf);
       ctx.fillRect(0, 416, W, 14);
       const curbOff = -(state.scrollX % 64);
       ctx.fillStyle = INK;
@@ -1275,26 +1995,38 @@
       ctx.lineWidth = 3;
       ctx.strokeRect(0, 416, W, 14);
 
-      // 4. Asphalt Road (Danger Decoration)
-      ctx.fillStyle = '#475569';
+      // 5. Asphalt Road
+      ctx.fillStyle = lerpRGB([71, 85, 105], [30, 41, 59], nf);
       ctx.fillRect(0, 430, W, H - 430);
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = lerpRGB([255, 255, 255], [148, 163, 184], nf);
       ctx.lineWidth = 4;
       ctx.setLineDash([36, 28]);
       ctx.lineDashOffset = state.scrollX * 1.2;
       ctx.beginPath();
-      ctx.moveTo(0, 488);
-      ctx.lineTo(W, 488);
+      ctx.moveTo(0, 488); ctx.lineTo(W, 488);
       ctx.stroke();
       ctx.setLineDash([]);
     }
 
     function drawRoadCars() {
+      const nf = state.nightFactor;
       for (const c of state.roadCars) {
+        // Headlight cone at night
+        if (nf > 0.25) {
+          ctx.save();
+          ctx.globalAlpha = nf * 0.35;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(c.x, c.y + 16);
+          ctx.lineTo(c.x - 110, c.y - 8);
+          ctx.lineTo(c.x - 110, c.y + 42);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
         roundRect(c.x, c.y, c.w, c.h, 10, c.color);
         roundRect(c.x + 12, c.y + 8, 34, 18, 4, '#e0f2fe', INK, 2);
         roundRect(c.x + 54, c.y + 8, c.w - 68, 18, 4, '#e0f2fe', INK, 2);
-        // Wheels
         ctx.fillStyle = INK;
         ctx.beginPath();
         ctx.arc(c.x + 26, c.y + c.h, 11, 0, Math.PI * 2);
@@ -1303,75 +2035,77 @@
       }
     }
 
-    function drawSari() {
+    // Draw Budi (SMA student: white shirt, grey trousers, blue backpack)
+    function drawBudi() {
       const p = state.player;
       if (p.invuln > 0 && Math.floor(p.invuln * 14) % 2 === 0) return;
 
-      // Camera flash cone when snapping
+      // Camera flash cone
       if (state.snapConeTimer > 0) {
         ctx.save();
         ctx.fillStyle = 'rgba(255, 245, 157, 0.45)';
         ctx.beginPath();
         ctx.moveTo(p.x + 22, p.y - 16);
-        ctx.lineTo(p.x + 330, p.y - 85);
-        ctx.lineTo(p.x + 330, p.y + 55);
+        ctx.lineTo(p.x + 340, p.y - 85);
+        ctx.lineTo(p.x + 340, p.y + 55);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
 
-      const legSwing = Math.sin(p.walkPhase) * 7;
-      const bounce = Math.abs(Math.cos(p.walkPhase)) * 3;
+      const legSwing = Math.sin(p.walkPhase) * 8;
+      const bounce = Math.abs(Math.cos(p.walkPhase)) * 3.5;
       const x = p.x;
       const y = p.y - bounce;
 
-      // Ground shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      // Protective Viral Shield Aura
+      if (state.viralTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#facc15';
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(x, y - 14, 42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
       ctx.beginPath();
       ctx.ellipse(x, p.y + 24, 20, 7, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Legs
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 6;
+      // Grey SMA Trousers / Legs
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 8;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(x - 5, y + 6); ctx.lineTo(x - 5 - legSwing, y + 22);
-      ctx.moveTo(x + 5, y + 6); ctx.lineTo(x + 5 + legSwing, y + 22);
+      ctx.moveTo(x - 5, y + 4); ctx.lineTo(x - 5 - legSwing, y + 21);
+      ctx.moveTo(x + 5, y + 4); ctx.lineTo(x + 5 + legSwing, y + 21);
       ctx.stroke();
 
-      // Backpack (Pink/Magenta)
-      roundRect(x - 24, y - 24, 16, 26, 5, '#ec4899');
-
-      // Grey SMA Skirt
+      // Shoes
+      ctx.fillStyle = INK;
       ctx.beginPath();
-      ctx.moveTo(x - 13, y - 4);
-      ctx.lineTo(x + 13, y - 4);
-      ctx.lineTo(x + 17, y + 11);
-      ctx.lineTo(x - 17, y + 11);
-      ctx.closePath();
-      ctx.fillStyle = '#94a3b8';
+      ctx.arc(x - 5 - legSwing, y + 22, 5, 0, Math.PI * 2);
+      ctx.arc(x + 5 + legSwing, y + 22, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = INK;
-      ctx.stroke();
+
+      // Blue Backpack
+      roundRect(x - 24, y - 24, 16, 26, 5, '#2563eb');
 
       // White SMA Shirt
-      roundRect(x - 13, y - 26, 26, 24, 6, '#ffffff');
+      roundRect(x - 13, y - 26, 26, 30, 6, '#ffffff');
       // Grey Tie
       ctx.fillStyle = '#64748b';
       ctx.beginPath();
       ctx.moveTo(x + 2, y - 24);
-      ctx.lineTo(x + 6, y - 10);
-      ctx.lineTo(x + 2, y - 6);
-      ctx.lineTo(x - 2, y - 10);
+      ctx.lineTo(x + 6, y - 8);
+      ctx.lineTo(x + 2, y - 4);
+      ctx.lineTo(x - 2, y - 8);
       ctx.closePath();
-      ctx.fill();
-
-      // Ponytail Hair
-      ctx.beginPath();
-      ctx.arc(x - 16, y - 40, 8, 0, Math.PI * 2);
-      ctx.fillStyle = INK;
       ctx.fill();
 
       // Head
@@ -1383,13 +2117,19 @@
       ctx.strokeStyle = INK;
       ctx.stroke();
 
-      // Top Hair Bangs
+      // Spiky Cartoon Hair
       ctx.beginPath();
-      ctx.arc(x, y - 43, 15, Math.PI, Math.PI * 2);
+      ctx.moveTo(x - 15, y - 42);
+      ctx.quadraticCurveTo(x - 14, y - 59, x + 2, y - 56);
+      ctx.lineTo(x + 15, y - 43);
+      ctx.lineTo(x + 6, y - 48);
+      ctx.lineTo(x - 2, y - 44);
+      ctx.lineTo(x - 9, y - 48);
+      ctx.closePath();
       ctx.fillStyle = INK;
       ctx.fill();
 
-      // Expressive Eyes & Smile
+      // Eyes & Determined Smile
       ctx.fillStyle = INK;
       ctx.beginPath();
       ctx.arc(x + 4, y - 39, 2.3, 0, Math.PI * 2);
@@ -1400,7 +2140,6 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Camera in hand when snapping
       if (state.snapConeTimer > 0) {
         roundRect(x + 14, y - 24, 14, 10, 3, '#38bdf8', INK, 2);
       }
@@ -1409,11 +2148,182 @@
     function drawEntity(e) {
       const x = e.x;
       const y = e.y;
+      const nf = state.nightFactor;
 
+      // 1. LUBANG / SELOKAN BOLONG
+      if (e.type === 'hole') {
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(x, y + 6, 32, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Inner depth ring & cracks
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(x, y + 9, 24, 9, 0, 0, Math.PI);
+        ctx.stroke();
+        ctx.strokeStyle = INK;
+        ctx.beginPath();
+        ctx.moveTo(x - 32, y + 4); ctx.lineTo(x - 42, y - 2);
+        ctx.moveTo(x + 30, y + 10); ctx.lineTo(x + 40, y + 16);
+        ctx.stroke();
+        return;
+      }
+
+      // 2. TROTOAR RUSAK
+      if (e.type === 'broken_tile') {
+        roundRect(x - 34, y - 8, 68, 26, 4, '#94a3b8', INK, 2.5);
+        // Jagged cracks
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x - 28, y - 6); ctx.lineTo(x - 8, y + 5); ctx.lineTo(x + 10, y - 3); ctx.lineTo(x + 28, y + 14);
+        ctx.moveTo(x - 8, y + 5); ctx.lineTo(x - 16, y + 16);
+        ctx.stroke();
+        // Rubble chunks
+        roundRect(x - 20, y - 14, 16, 10, 2, '#cbd5e1', INK, 2);
+        roundRect(x + 6, y + 8, 18, 11, 2, '#64748b', INK, 2);
+        return;
+      }
+
+      // 3. GUIDING BLOCK / RAIL RUSAK
+      if (e.type === 'broken_guide') {
+        // Sunken dark gap
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(x - 34, y - 14, 68, 28);
+        // Tilted broken yellow tactile slabs
+        ctx.save();
+        ctx.translate(x - 14, y);
+        ctx.rotate(-0.24);
+        roundRect(-18, -12, 34, 24, 3, '#ffd23f', INK, 2.5);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(x + 16, y + 2);
+        ctx.rotate(0.28);
+        roundRect(-16, -12, 32, 24, 3, '#f59e0b', INK, 2.5);
+        ctx.restore();
+        return;
+      }
+
+      // 4. KABEL MENJUNTAI (with electric sparks!)
+      if (e.type === 'cable') {
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x - 18, 120);
+        ctx.quadraticCurveTo(x - 26, y - 30, x - 4, y + 4);
+        ctx.moveTo(x + 14, 120);
+        ctx.quadraticCurveTo(x + 24, y - 24, x + 4, y + 6);
+        ctx.stroke();
+
+        // Animated yellow electric spark (glows extra bright at night)
+        const sparkOn = Math.sin(e.sparkPhase) > -0.2;
+        if (sparkOn) {
+          ctx.save();
+          if (nf > 0.2) {
+            ctx.shadowColor = '#facc15';
+            ctx.shadowBlur = 18 * nf;
+          }
+          ctx.fillStyle = '#fde047';
+          ctx.strokeStyle = '#ea580c';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const ang = (k * Math.PI) / 4;
+            const rad = k % 2 === 0 ? 17 : 7;
+            const px = x + Math.cos(ang) * rad;
+            const py = y + 4 + Math.sin(ang) * rad;
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        return;
+      }
+
+      // 5. GALIAN PROYEK
+      if (e.type === 'excavation') {
+        // Brown dirt trench & mound
+        ctx.fillStyle = '#78350f';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(x, y + 10, 38, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Dirt mound
+        ctx.fillStyle = '#a16207';
+        ctx.beginPath();
+        ctx.arc(x - 18, y + 4, 15, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+        // Orange-black striped barrier & sign
+        roundRect(x - 36, y - 26, 72, 14, 3, '#ff7b29', INK, 2.5);
+        ctx.fillStyle = INK;
+        ctx.fillRect(x - 24, y - 26, 10, 14);
+        ctx.fillRect(x - 2, y - 26, 10, 14);
+        ctx.fillRect(x + 20, y - 26, 10, 14);
+        // Signpost
+        roundRect(x - 22, y - 44, 44, 16, 4, '#ffd23f', INK, 2);
+        ctx.fillStyle = INK;
+        ctx.font = '900 10px Trebuchet MS, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GALIAN', x, y - 32);
+        return;
+      }
+
+      // 6. GEROBAK PKL
+      if (e.type === 'cart') {
+        roundRect(x - 40, y - 24, 80, 42, 6, '#fb923c');
+        roundRect(x - 32, y - 18, 34, 18, 3, '#fef08a', INK, 2);
+        ctx.beginPath();
+        ctx.moveTo(x - 46, y - 24);
+        ctx.lineTo(x + 46, y - 24);
+        ctx.lineTo(x + 38, y - 40);
+        ctx.lineTo(x - 38, y - 40);
+        ctx.closePath();
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.arc(x - 24, y + 20, 10, 0, Math.PI * 2);
+        ctx.arc(x + 24, y + 20, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        return;
+      }
+
+      // 7. PARKIR LIAR
+      if (e.type === 'parked') {
+        roundRect(x - 34, y - 12, 68, 24, 8, e.photographed ? '#94a3b8' : '#64748b');
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(x - 22, y + 14, 11, 0, Math.PI * 2);
+        ctx.arc(x + 22, y + 14, 11, 0, Math.PI * 2);
+        ctx.fill();
+        if (!e.photographed) {
+          roundRect(x - 14, y - 36, 28, 20, 6, '#ffd23f', INK, 2);
+          ctx.fillStyle = INK;
+          ctx.font = '900 12px Trebuchet MS, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('📸', x, y - 22);
+        }
+        return;
+      }
+
+      // 8. PEMOTOR TROTOAR
       if (e.type === 'rider') {
-        // Warning Sign before entering screen
         if (e.warnTimer > 0) {
-          const pulse = 1 + Math.sin(e.warnTimer * 20) * 0.12;
+          const pulse = 1 + Math.sin(e.warnTimer * 22) * 0.12;
           ctx.save();
           ctx.translate(W - 58, y - 6);
           ctx.scale(pulse, pulse);
@@ -1426,21 +2336,31 @@
           return;
         }
 
-        // Shadow
-        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        // Bright headlight cone at night!
+        if (nf > 0.2) {
+          ctx.save();
+          ctx.globalAlpha = nf * 0.45;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(x - 34, y);
+          ctx.lineTo(x - 180, y - 32);
+          ctx.lineTo(x - 180, y + 32);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.fillStyle = 'rgba(0,0,0,0.25)';
         ctx.beginPath();
         ctx.ellipse(x, y + 22, 36, 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Motorbike Body (Red)
         roundRect(x - 36, y - 10, 72, 24, 8, '#ef4444');
-        // Wheels
         ctx.fillStyle = INK;
         ctx.beginPath();
         ctx.arc(x - 24, y + 16, 12, 0, Math.PI * 2);
         ctx.arc(x + 24, y + 16, 12, 0, Math.PI * 2);
         ctx.fill();
-        // Rider Jacket & Helmet
         roundRect(x - 10, y - 34, 24, 26, 6, '#1f2937');
         ctx.beginPath();
         ctx.arc(x + 2, y - 42, 13, 0, Math.PI * 2);
@@ -1449,7 +2369,6 @@
         ctx.lineWidth = 3;
         ctx.strokeStyle = INK;
         ctx.stroke();
-        // Helmet
         ctx.beginPath();
         ctx.arc(x + 2, y - 44, 13, Math.PI, Math.PI * 2);
         ctx.fillStyle = '#ef4444';
@@ -1458,56 +2377,10 @@
         return;
       }
 
-      if (e.type === 'cart') {
-        // PKL Gerobak + Blue Tarp
-        roundRect(x - 40, y - 24, 80, 42, 6, '#fb923c');
-        roundRect(x - 32, y - 18, 34, 18, 3, '#fef08a', INK, 2);
-        // Blue Tarp Roof
-        ctx.beginPath();
-        ctx.moveTo(x - 46, y - 24);
-        ctx.lineTo(x + 46, y - 24);
-        ctx.lineTo(x + 38, y - 40);
-        ctx.lineTo(x - 38, y - 40);
-        ctx.closePath();
-        ctx.fillStyle = '#38bdf8';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = INK;
-        ctx.stroke();
-        // Wheels
-        ctx.fillStyle = '#334155';
-        ctx.beginPath();
-        ctx.arc(x - 24, y + 20, 10, 0, Math.PI * 2);
-        ctx.arc(x + 24, y + 20, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        return;
-      }
-
-      if (e.type === 'parked') {
-        // Parked Motorbike on Guiding Block
-        roundRect(x - 34, y - 12, 68, 24, 8, e.photographed ? '#94a3b8' : '#64748b');
-        ctx.fillStyle = INK;
-        ctx.beginPath();
-        ctx.arc(x - 22, y + 14, 11, 0, Math.PI * 2);
-        ctx.arc(x + 22, y + 14, 11, 0, Math.PI * 2);
-        ctx.fill();
-        // Little "P" crossed or camera icon if not yet photographed
-        if (!e.photographed) {
-          roundRect(x - 14, y - 36, 28, 20, 6, '#ffd23f', INK, 2);
-          ctx.fillStyle = INK;
-          ctx.font = '900 12px Trebuchet MS, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('📸', x, y - 22);
-        }
-        return;
-      }
-
+      // NPC WARGA RENTAN
       if (e.type === 'pedestrian') {
         const isBlind = e.variant === 'blind';
-        // Body
         roundRect(x - 12, y - 22, 24, 30, 6, isBlind ? '#a855f7' : '#ef4444');
-        // Head
         ctx.beginPath();
         ctx.arc(x, y - 34, 12, 0, Math.PI * 2);
         ctx.fillStyle = '#fed7aa';
@@ -1517,10 +2390,8 @@
         ctx.stroke();
 
         if (isBlind) {
-          // Sunglasses
           ctx.fillStyle = INK;
           ctx.fillRect(x - 9, y - 37, 16, 5);
-          // White Cane
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 4;
           ctx.beginPath();
@@ -1531,24 +2402,54 @@
           ctx.lineWidth = 1.5;
           ctx.stroke();
         } else {
-          // Elementary School White Top
           roundRect(x - 12, y - 22, 24, 14, 4, '#ffffff', INK, 2.5);
         }
       }
     }
 
-    function drawPopups() {
+    function drawPopupsAndBanners() {
       for (const p of state.popups) {
         const alpha = Math.min(1, p.life / 0.3);
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.font = '900 16px Trebuchet MS, sans-serif';
+        ctx.font = '900 15px Trebuchet MS, sans-serif';
         const tw = ctx.measureText(p.text).width;
         const bw = tw + 22;
         roundRect(p.x - bw / 2, p.y - 16, bw, 30, 10, p.bg, INK, 2.5);
         ctx.fillStyle = p.color;
         ctx.textAlign = 'center';
         ctx.fillText(p.text, p.x, p.y + 4);
+        ctx.restore();
+      }
+
+      // Stage Up / Viral Comic Banner
+      if (state.banner.timer > 0) {
+        const alpha = Math.min(1, state.banner.timer / 0.35);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        roundRect(W / 2 - 220, 68, 440, 68, 16, state.banner.bg, INK, 4);
+        ctx.fillStyle = INK;
+        ctx.font = '900 24px Trebuchet MS, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(state.banner.text, W / 2, 98);
+        if (state.banner.sub) {
+          ctx.font = '900 14px Trebuchet MS, sans-serif';
+          ctx.fillStyle = '#991b1b';
+          ctx.fillText(state.banner.sub, W / 2, 122);
+        }
+        ctx.restore();
+      }
+
+      // Day / Night Switch Notice
+      if (state.timeNotice.timer > 0) {
+        const alpha = Math.min(1, state.timeNotice.timer / 0.4);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        roundRect(W / 2 - 120, 16, 240, 36, 12, state.isNight ? '#1e293b' : '#fef08a', INK, 3);
+        ctx.fillStyle = state.isNight ? '#fde047' : INK;
+        ctx.font = '900 16px Trebuchet MS, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(state.timeNotice.text, W / 2, 40);
         ctx.restore();
       }
     }
@@ -1563,26 +2464,22 @@
       drawBackground();
       drawRoadCars();
 
-      // Depth-sort player and sidewalk entities by Y coordinate
-      const drawList = [...state.entities, { type: 'player', y: state.player.y }];
-      drawList.sort((a, b) => a.y - b.y);
-      for (const item of drawList) {
-        if (item.type === 'player') drawSari();
+      // Depth-sort ground obstacles first, then characters/upright obstacles by Y
+      const groundTypes = new Set(['hole', 'broken_tile', 'broken_guide']);
+      for (const e of state.entities) {
+        if (groundTypes.has(e.type)) drawEntity(e);
+      }
+
+      const upright = state.entities.filter(e => !groundTypes.has(e.type));
+      upright.push({ type: 'player', y: state.player.y });
+      upright.sort((a, b) => a.y - b.y);
+      for (const item of upright) {
+        if (item.type === 'player') drawBudi();
         else drawEntity(item);
       }
 
-      drawPopups();
+      drawPopupsAndBanners();
 
-      // Viral Mode Golden Banner
-      if (state.viralTimer > 0) {
-        roundRect(W / 2 - 190, 12, 380, 34, 12, '#ffd23f', INK, 3);
-        ctx.fillStyle = '#991b1b';
-        ctx.font = '900 16px Trebuchet MS, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`📣 MODE PENERTIBAN! 2X SKOR (${state.viralTimer.toFixed(1)}s)`, W / 2, 34);
-      }
-
-      // Camera Flash Effect
       if (state.flashAlpha > 0) {
         ctx.fillStyle = `rgba(255, 255, 255, ${state.flashAlpha})`;
         ctx.fillRect(0, 0, W, H);
@@ -1592,48 +2489,74 @@
     }
 
     /* =====================================================================
-       8. HUD & LIFECYCLE
+       8. HUD & GAME LIFECYCLE
        ===================================================================== */
     function updateHUD() {
+      document.getElementById('hud-player').textContent = `👤 ${state.username}`;
       document.getElementById('hud-hearts').textContent = '❤️'.repeat(Math.max(0, state.hp)) + '🖤'.repeat(Math.max(0, 3 - state.hp));
       document.getElementById('hud-score').textContent = state.score;
-      document.getElementById('hud-photos').textContent = state.photos;
+      document.getElementById('hud-speed').textContent = `${state.speedMult.toFixed(1)}x`;
+      document.getElementById('hud-hi').textContent = Math.max(state.highScore, state.score);
+      document.getElementById('hud-stage').textContent = `Stage ${state.stage}: ${getStageName(state.stage)}`;
 
-      const distInt = Math.floor(state.distance);
-      document.getElementById('hud-dist').textContent = `${distInt}m`;
-      document.getElementById('bar-dist').style.width = `${(state.distance / GOAL_DISTANCE) * 100}%`;
-
-      const zoneEl = document.getElementById('hud-zone');
-      if (state.distance < 333) zoneEl.textContent = 'Zona 1: Depan Sekolah';
-      else if (state.distance < 666) zoneEl.textContent = 'Zona 2: Pasar Sore';
-      else zoneEl.textContent = 'Zona 3: Simpang Macet';
+      const timeEl = document.getElementById('hud-time');
+      timeEl.textContent = state.isNight ? '🌙 Malam' : '☀️ Siang';
+      timeEl.classList.toggle('night', state.isNight);
 
       document.getElementById('hud-viral-pct').textContent = `${Math.round(state.viral)}%`;
       document.getElementById('bar-viral').style.width = `${state.viral}%`;
-
-      const snapBtn = document.getElementById('btn-snap');
-      snapBtn.classList.toggle('cooldown', state.snapCooldown > 0);
+      document.getElementById('btn-snap').classList.toggle('cooldown', state.snapCooldown > 0);
     }
 
-    function startGame() {
+    function startGame(fromStartScreen = false) {
+      if (fromStartScreen) {
+        const inputEl = document.getElementById('input-username');
+        const errEl = document.getElementById('username-error');
+        const cleanName = inputEl.value.trim().slice(0, 16);
+        if (!cleanName) {
+          errEl.textContent = 'Isi username dulu sebelum jalan!';
+          inputEl.classList.remove('shake');
+          void inputEl.offsetWidth;
+          inputEl.classList.add('shake');
+          inputEl.focus();
+          SFX.playHit();
+          return;
+        }
+        errEl.textContent = '';
+        state.username = cleanName;
+        saveLastUsername(cleanName);
+      }
+
       SFX.init();
       SFX.playMove();
       state.running = true;
-      state.distance = 0;
+      state.paused = false;
+      state.lastEntryId = null;
       state.score = 0;
+      state.scoreFloat = 0;
+      state.stage = 1;
+      state.speedMult = 1.0;
+      state.maxSpeedMult = 1.0;
+      state.speed = BASE_SPEED;
       state.hp = 3;
       state.photos = 0;
       state.helped = 0;
+      state.dodged = 0;
+      state.cycles = 0;
+      state.isNight = false;
+      state.nightFactor = 0;
       state.viral = 0;
       state.viralTimer = 0;
       state.scrollX = 0;
       state.bgScrollX = 0;
       state.spawnTimer = 0.9;
-      state.roadCarTimer = 0.4;
+      state.roadCarTimer = 0.6;
       state.shakeTimer = 0;
       state.flashAlpha = 0;
       state.snapCooldown = 0;
       state.snapConeTimer = 0;
+      state.banner = { text: 'STAGE 1!', sub: getStageName(1).toUpperCase(), bg: '#ffd23f', timer: 1.9 };
+      state.timeNotice = { text: '', timer: 0 };
       state.player = { x: 155, lane: 1, y: LANE_Y[1], invuln: 0, walkPhase: 0 };
       state.entities = [];
       state.roadCars = [];
@@ -1642,43 +2565,135 @@
       document.getElementById('stage-wrap').classList.remove('viral-border');
       document.getElementById('bar-viral').classList.remove('active');
       document.getElementById('overlay-title').classList.add('hidden');
+      document.getElementById('overlay-leaderboard').classList.add('hidden');
+      document.getElementById('overlay-pause').classList.add('hidden');
+      document.getElementById('overlay-survey').classList.add('hidden');
       document.getElementById('overlay-end').classList.add('hidden');
+      document.getElementById('btn-pause').textContent = '⏸️';
       updateHUD();
     }
 
-    function endGame(won) {
+    function endGame() {
       state.running = false;
-      updateHUD();
-      if (won) SFX.playWin();
-      else SFX.playGameOver();
+      state.paused = false;
+      SFX.playGameOver();
+      document.getElementById('stage-wrap').classList.remove('viral-border');
+      document.getElementById('bar-viral').classList.remove('active');
+      document.getElementById('overlay-pause').classList.add('hidden');
+      resetSurveyUI();
+      document.getElementById('overlay-survey').classList.remove('hidden');
+    }
 
-      const headlineEl = document.getElementById('news-headline');
-      const statusTag = document.getElementById('news-status-tag');
-      headlineEl.classList.toggle('gameover', !won);
+    async function submitSurveyAndShowLeaderboard() {
+      if (isSubmittingSurvey) return;
 
-      if (won) {
-        statusTag.textContent = 'MISI BERHASIL!';
-        if (state.photos >= 6) {
-          headlineEl.textContent = 'VIRAL! SISWI SMA DOKUMENTASIKAN PELANGGAR, TROTOAR KOTA DITERTIBKAN!';
-        } else if (state.helped >= 3) {
-          headlineEl.textContent = 'AKSI TERPUJI! SARI BANTU PEJALAN KAKI RENTAN PULANG DENGAN AMAN!';
-        } else {
-          headlineEl.textContent = 'MISI PULANG AMAN SUKSES! SARI TEMBUS 1000 METER TROTOAR KOTA!';
-        }
-      } else {
-        statusTag.textContent = 'BERITA DARURAT';
-        headlineEl.textContent = 'TROTOAR PENUH PELANGGAR, PERJALANAN PULANG SISWI SMA TERHENTI!';
+      if (surveyAnswers.some(ans => !ans)) {
+        const errEl = document.getElementById('survey-error');
+        const cardEl = document.getElementById('survey-modal-card');
+        errEl.textContent = 'Jawab semua 3 pertanyaan dulu ya!';
+        cardEl.classList.remove('shake');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('shake');
+        SFX.playHit();
+        return;
       }
 
-      document.getElementById('end-dist').textContent = `${Math.floor(state.distance)}m`;
+      isSubmittingSurvey = true;
+      SFX.playMove();
+
+      const now = new Date();
+      const payload = {
+        timestamp: now.toISOString(),
+        username: state.username,
+        score: state.score,
+        stage: state.stage,
+        q1: surveyAnswers[0],
+        q2: surveyAnswers[1],
+        q3: surveyAnswers[2]
+      };
+
+      saveSurveyResponse({
+        username: state.username,
+        score: state.score,
+        stage: state.stage,
+        answers: [...surveyAnswers],
+        date: formatShortDate(now)
+      });
+
+      const submitBtn = document.getElementById('btn-submit-survey');
+      const originalBtnText = 'KIRIM & LIHAT LEADERBOARD →';
+      let sentToSheet = false;
+
+      if (isGoogleSheetConfigured()) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ MENGIRIM...';
+        sentToSheet = await sendSurveyToGoogleSheet(payload);
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+
+      isSubmittingSurvey = false;
+      document.getElementById('overlay-survey').classList.add('hidden');
+
+      const syncEl = document.getElementById('survey-sync-status');
+      if (sentToSheet) {
+        syncEl.textContent = '☁️ Terkirim ke Google Sheets';
+        syncEl.classList.add('synced');
+      } else {
+        syncEl.textContent = '💾 Tersimpan Lokal (Offline / URL belum diatur)';
+        syncEl.classList.remove('synced');
+      }
+
+      let isNewRecord = false;
+      if (state.score > state.highScore) {
+        state.highScore = state.score;
+        saveHighScore(state.highScore);
+        isNewRecord = true;
+      }
+
+      const entryId = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      state.lastEntryId = entryId;
+      saveToLeaderboard({
+        id: entryId,
+        username: state.username,
+        score: state.score,
+        stage: state.stage,
+        photos: state.photos,
+        helped: state.helped,
+        date: formatShortDate(new Date())
+      });
+
+      const headlineEl = document.getElementById('news-headline');
+      const tagEl = document.getElementById('news-status-tag');
+      document.getElementById('news-reporter').textContent = `PELAPOR: ${state.username.toUpperCase()}`;
+      tagEl.textContent = isNewRecord ? '🏆 REKOR BARU!' : `STAGE ${state.stage} TERCAPAI`;
+
+      if (state.score >= 2500) {
+        headlineEl.textContent = 'LUAR BIASA! BUDI TEMBUS MODE EKSTREM & BONGKAR KONDISI TROTOAR KOTA!';
+      } else if (state.photos >= 6) {
+        headlineEl.textContent = 'VIRAL! DOKUMENTASI BUDI BUAT PELANGGAR TROTOAR KOTA KETAR-KETIR!';
+      } else if (state.cycles >= 1) {
+        headlineEl.textContent = 'SIANG HINGGA MALAM! BUDI BUKTIKAN TROTOAR KOTA BUTUH PERBAIKAN SEGERA!';
+      } else {
+        headlineEl.textContent = 'PERJALANAN BUDI TERHENTI OLEH RINTANGAN & PELANGGAR DI TROTOAR KOTA!';
+      }
+
+      document.getElementById('end-score').textContent = state.score;
+      document.getElementById('end-hi').textContent = state.highScore;
+      document.getElementById('end-stage').textContent = `Stage ${state.stage}`;
+      document.getElementById('end-speed').textContent = `${state.maxSpeedMult.toFixed(1)}x`;
       document.getElementById('end-photos').textContent = state.photos;
       document.getElementById('end-helped').textContent = state.helped;
-      document.getElementById('end-score').textContent = state.score;
+      document.getElementById('end-dodged').textContent = state.dodged;
+      document.getElementById('end-cycles').textContent = state.cycles;
+
+      renderLeaderboardTable('end-lb-body', entryId, isNewRecord);
+      updateHUD();
       document.getElementById('overlay-end').classList.remove('hidden');
     }
 
     /* =====================================================================
-       9. MAIN RAF LOOP & INPUT BINDINGS
+       9. MAIN LOOP, KEYBOARD, TOUCH & SWIPE BINDINGS
        ===================================================================== */
     let lastTime = 0;
     function gameLoop(ts) {
@@ -1690,6 +2705,14 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.id === 'input-username') {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          startGame(true);
+        }
+        return;
+      }
+
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
         e.preventDefault();
         moveLane(-1);
@@ -1699,17 +2722,110 @@
       } else if (e.code === 'Space') {
         e.preventDefault();
         triggerSnap();
+      } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+        togglePause();
       }
     });
+
+    // Swipe Up / Down support on Canvas for mobile
+    let touchStartY = null;
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (touchStartY === null || e.changedTouches.length === 0) return;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dy) > 26) {
+        moveLane(dy < 0 ? -1 : 1);
+      }
+      touchStartY = null;
+    }, { passive: true });
 
     document.getElementById('btn-up').addEventListener('click', () => moveLane(-1));
     document.getElementById('btn-down').addEventListener('click', () => moveLane(1));
     document.getElementById('btn-snap').addEventListener('click', () => triggerSnap());
-    document.getElementById('btn-start').addEventListener('click', startGame);
-    document.getElementById('btn-replay').addEventListener('click', startGame);
+    document.getElementById('btn-start').addEventListener('click', () => startGame(true));
+    document.getElementById('btn-replay').addEventListener('click', () => startGame(false));
+    document.getElementById('btn-submit-survey').addEventListener('click', submitSurveyAndShowLeaderboard);
+
+    document.querySelectorAll('.survey-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = parseInt(btn.getAttribute('data-q'), 10);
+        const val = btn.getAttribute('data-val');
+        surveyAnswers[qIdx] = val;
+        document.querySelectorAll(`.survey-opt-btn[data-q="${qIdx}"]`).forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('survey-error').textContent = '';
+        SFX.playMove();
+      });
+    });
+
+    document.getElementById('btn-change-player').addEventListener('click', () => {
+      SFX.playMove();
+      document.getElementById('overlay-end').classList.add('hidden');
+      document.getElementById('overlay-title').classList.remove('hidden');
+      const inputEl = document.getElementById('input-username');
+      inputEl.value = state.username;
+      setTimeout(() => {
+        inputEl.focus();
+        inputEl.select();
+      }, 40);
+    });
+
+    // Leaderboard Modal & 2-Step Reset Confirmation
+    let resetConfirmStep = false;
+    let resetConfirmTimer = null;
+    const btnResetLb = document.getElementById('btn-reset-lb');
+
+    function resetResetBtn() {
+      resetConfirmStep = false;
+      clearTimeout(resetConfirmTimer);
+      btnResetLb.textContent = '🗑️ Reset Data';
+    }
+
+    document.getElementById('btn-open-lb').addEventListener('click', () => {
+      SFX.playMove();
+      resetResetBtn();
+      renderLeaderboardTable('modal-lb-body');
+      document.getElementById('overlay-leaderboard').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-lb').addEventListener('click', () => {
+      SFX.playMove();
+      resetResetBtn();
+      document.getElementById('overlay-leaderboard').classList.add('hidden');
+    });
+
+    btnResetLb.addEventListener('click', () => {
+      if (!resetConfirmStep) {
+        resetConfirmStep = true;
+        btnResetLb.textContent = '⚠️ Yakin Hapus Semua?';
+        SFX.playMove();
+        resetConfirmTimer = setTimeout(resetResetBtn, 3500);
+      } else {
+        try {
+          localStorage.removeItem(LB_KEY);
+          localStorage.removeItem(HI_KEY);
+        } catch (e) {}
+        state.highScore = 0;
+        renderLeaderboardTable('modal-lb-body');
+        updateHUD();
+        SFX.playHit();
+        resetResetBtn();
+      }
+    });
+
+    document.getElementById('btn-pause').addEventListener('click', togglePause);
+    document.getElementById('btn-resume').addEventListener('click', togglePause);
     document.getElementById('btn-mute').addEventListener('click', () => SFX.toggle());
 
     window.onload = () => {
+      const savedUser = loadLastUsername();
+      if (savedUser) {
+        state.username = savedUser;
+        document.getElementById('input-username').value = savedUser;
+      }
       updateHUD();
       requestAnimationFrame(gameLoop);
     };
